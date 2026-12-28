@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A personalised New Year gift with wishes, photos, music and a letter.">
+<meta property="og:title" content="A New Year surprise for you">
+<meta property="og:description" content="Open your personalised New Year gift.">
+<title>YearGifts Generator — New Year Edition</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff9ef;background:linear-gradient(170deg,#101329,#171b3b 55%,#542b58) fixed #101329;font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-wrap:anywhere}
+main{overflow-x:clip;max-width:30rem;margin:0 auto;padding:16px 16px 110px}
+h1,h2{font-family:Fraunces,Georgia,serif;color:#ffe8b0;line-height:1.15;margin:.4em 0}
+h1:focus{outline:none}
+.script{font-family:Caveat,cursive;color:#e8a6b5;font-size:1.5rem;margin:0}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+button,.btn{min-height:46px;min-width:46px;padding:8px 20px;border-radius:99px;border:1px solid #f4c96b;background:#f4c96b;color:#24233a;font:600 1rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ghost{background:transparent;color:#ffe8b0}
+.danger-ghost{background:transparent;color:#ffc2cf;border-color:#ffc2cf88}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e8a6b5;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,textarea{width:100%;padding:11px;border-radius:12px;border:1px solid #b9b6d7;background:#fff9ef;color:#24233a;font:inherit}
+input[type=checkbox],input[type=radio]{width:auto;margin-right:8px}
+section.card{background:#ffffff12;border:1px solid #f4c96b55;border-radius:18px;padding:14px;margin:14px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.note{color:#b9b6d7;font-size:.85rem;margin:4px 0}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#171b3bf0;border:1px solid #f4c96b;color:#ffe8b0;padding:8px 16px;border-radius:99px;font-size:.9rem;z-index:20;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0006}
+.thumb{width:64px;height:64px;object-fit:cover;border-radius:8px}
+audio{width:100%}
+.scene{animation:rise .6s ease-out}
+.moon{width:130px;height:130px;border-radius:50%;box-shadow:-30px 14px 0 0 #f4c96b inset,0 0 50px #f4c96b44;transform:rotate(-15deg)}
+.lanterns{display:flex;gap:28px}.lanterns i{width:34px;height:46px;border-radius:40%;background:linear-gradient(#f4c96b,#e8a6b5);box-shadow:0 0 24px #f4c96b88;animation:sway 3s ease-in-out infinite alternate}.lanterns i:nth-child(2){animation-delay:-1.4s;margin-top:24px}
+.num{font:700 8rem/1.3 Fraunces,Georgia,serif;color:#f4c96b;width:220px;height:220px;border-radius:50%;border:4px dotted #f4c96b;display:grid;place-items:center}
+.num span{animation:pop .9s ease-out}
+.big{font:700 clamp(2.4rem,11vw,3.4rem)/1.1 Fraunces,Georgia,serif;color:#f4c96b;text-shadow:0 0 30px #f4c96b66;margin:0}
+.polaroid{background:#fff9ef;color:#24233a;padding:12px 12px 8px;border-radius:6px;width:min(100%,320px);box-shadow:10px 10px 0 -2px #b9b6d7,0 18px 40px #0007;transform:rotate(-2deg);animation:deal .5s ease-out;margin:0}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#171b3b}
+.polaroid figcaption{font:600 1.5rem/1.2 Caveat,cursive;padding:6px}
+.balloons{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.balloons button{display:block;background:none;border:0;color:#ffe8b0;padding:4px;border-radius:16px;min-height:180px}
+.balloon{display:block;margin:0 auto 26px;width:78px;height:98px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff5d5,#f4c96b 40%,#c99532);position:relative;animation:bob 2.6s ease-in-out infinite alternate}
+.balloon:after{content:'';position:absolute;left:50%;top:97px;height:34px;border-left:1px solid #b9b6d7}
+.wish{display:grid;place-items:center;min-height:160px;border:1px solid #f4c96b;border-radius:16px;padding:12px;background:#ffffff14;animation:pop .5s ease-out}
+.envelope{width:260px;height:170px;border-radius:12px;background:linear-gradient(160deg,#fff9ef 49%,#e9d9b8 50%,#fff3da);position:relative;cursor:pointer;border:0;padding:0}
+.envelope b{position:absolute;left:calc(50% - 32px);top:54px;width:64px;height:64px;border-radius:50%;background:#8d3153;color:#ffe8b0;font:700 1.8rem/64px Fraunces,Georgia,serif;box-shadow:0 4px 10px #0005}
+.letter{background:#fff9ef;color:#24233a;border-radius:14px;padding:22px;text-align:left;width:100%;font-family:Fraunces,Georgia,serif;font-size:1.1rem;white-space:pre-wrap;animation:unfold .8s ease-out;transform-origin:top}
+.letter .cap{float:left;font-size:5rem;line-height:.9;font-weight:700;color:#542b58;padding:4px 8px 0 0}
+.sign{display:block;text-align:right;font:600 2rem Caveat,cursive;color:#8d3153;clear:both}
+.bar{position:fixed;bottom:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;z-index:10;max-width:44rem;margin:0 auto;pointer-events:none}
+.bar .group{display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
+.bar button{background:#171b3bee;color:#ffe8b0;padding:8px 14px;min-height:44px;font-size:.92rem;backdrop-filter:blur(6px)}
+.stars{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.stars button{min-width:46px;min-height:46px;padding:4px;font-size:1.6rem;background:#ffffff12;color:#b9b6d7;border-color:#f4c96b44}
+.stars button.active{color:#f4c96b;border-color:#f4c96b;background:#f4c96b22}
+.preview-card{width:100%;max-width:340px;border-radius:14px;border:1px solid #f4c96b66;box-shadow:0 12px 32px #0008;margin-top:8px}
+canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+[hidden]{display:none!important}
+.form{display:grid;gap:0 16px}.form>*{min-width:0}
+@media (min-width:800px){html{font-size:18px}main{max-width:64rem}.form{grid-template-columns:1fr 1fr;align-items:start}.form>.center,.form>[role=alert],.form>.wide{grid-column:1/-1}.scene>p,.scene>textarea,.scene>.letter,.scene>.card{max-width:36rem;width:100%}.polaroid{width:min(100%,420px)}.balloons{grid-template-columns:repeat(4,1fr)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes bob{to{transform:translateY(-12px) rotate(4deg)}}
+@keyframes deal{from{opacity:0;transform:translateX(60px) rotate(9deg)}}
+@keyframes unfold{from{opacity:0;transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}canvas.fx{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="gift-data" type="application/json">null</script>
+<script>
+'use strict';
+// Paste your Supabase values here. Use ONLY the publishable (or legacy anon) key, never a secret/service_role key.
+const SUPABASE_URL = 'https://knuyubosxxuetvxomaow.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_zVGc5x5jtxIbnUzqMgGYbg_0jzwpHHI';
+const BUCKET = 'gifts';
+const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
+const app = document.getElementById('app');
+const saved = JSON.parse(document.getElementById('gift-data').textContent);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'className') el.className = v;
+    else if (k in el && k !== 'list' && !k.includes('-')) el[k] = v;
+    else el.setAttribute(k, v);
+  }
+  el.append(...kids.flat().filter(x => x !== null && x !== false && x !== undefined));
+  return el;
+}
+const firstChar = t => [...new Intl.Segmenter().segment((t || '').trim())][0]?.segment || '';
+
+let toastTimer = 0;
+function toast(msg) {
+  document.querySelector('.toast')?.remove();
+  clearTimeout(toastTimer);
+  const el = h('div', {className: 'toast', role: 'status', 'aria-live': 'polite'}, msg);
+  document.body.append(el);
+  toastTimer = setTimeout(() => el.remove(), 3200);
+}
+
+/* ---------- confetti and fireworks (behind main content) ---------- */
+const canvas = h('canvas', {className: 'fx', 'aria-hidden': 'true'});
+document.body.append(canvas);
+const ctx = canvas.getContext('2d');
+let bits = [], running = false;
+function burst(x = .5, y = .35, n = 120) {
+  if (still) return;
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 7, s = Math.random() * 7 + 1;
+    bits.push({x: x * canvas.width, y: y * canvas.height, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2,
+      life: 70 + Math.random() * 50, c: ['#f4c96b', '#e8a6b5', '#ffe8b0', '#b9b6d7'][i % 4]});
+  }
+  if (!running) { running = true; requestAnimationFrame(tick); }
+}
+function tick() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  bits = bits.filter(b => b.life-- > 0);
+  for (const b of bits) { b.x += b.vx; b.y += b.vy; b.vy += .09; b.vx *= .98; ctx.fillStyle = b.c; ctx.fillRect(b.x, b.y, 5, 8); }
+  if (bits.length) requestAnimationFrame(tick); else running = false;
+}
+
+/* ---------- music player (fixed listener cleanup) ---------- */
+function makePlayer(music) {
+  if (!music) return null;
+  const a = new Audio(music.src);
+  const start = music.start || 0, end = music.end || 0;
+  let wanted = false;
+  const button = h('button', {type: 'button', onclick: () => (a.paused ? play() : pause())}, '♪ Play');
+  const show = () => button.textContent = a.paused ? (wanted ? '♪ Tap to resume' : '♪ Play') : '❚❚ Pause';
+  function play() { wanted = true; if (a.currentTime < start || (end && a.currentTime >= end)) a.currentTime = start; a.play().then(show, e => { show(); if (e.name !== 'AbortError') toast('Music did not start. Tap ♪ Play.'); }); }
+  a.addEventListener('error', () => toast('This song could not be loaded or played on this device.'));
+  function pause() { wanted = false; a.pause(); show(); }
+  const restart = () => { a.currentTime = start; if (wanted) a.play().then(show, show); };
+  a.addEventListener('loadedmetadata', () => { a.currentTime = start; });
+  a.addEventListener('timeupdate', () => { if (end && a.currentTime >= end) restart(); });
+  a.addEventListener('ended', restart);
+  a.addEventListener('play', show);
+  a.addEventListener('pause', show);
+  const resume = () => { if (wanted && a.paused && !document.hidden) a.play().then(show, show); };
+  const onPointerUp = e => { if (e.target !== button) resume(); };
+  document.addEventListener('visibilitychange', resume);
+  document.addEventListener('pointerup', onPointerUp);
+  return {
+    button,
+    play,
+    stop() {
+      pause();
+      document.removeEventListener('visibilitychange', resume);
+      document.removeEventListener('pointerup', onPointerUp);
+    }
+  };
+}
+
+/* ---------- PNG Feedback Card renderer ---------- */
+async function renderFeedbackCard({to, from, year, rating, message}) {
+  try {
+    await Promise.all([
+      document.fonts.load('700 48px Fraunces'),
+      document.fonts.load('600 40px Caveat'),
+      document.fonts.load('600 26px "Plus Jakarta Sans"')
+    ]);
+  } catch {}
+  const W = 1080, H = 1350;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+
+  // Background gradient
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#101329');
+  bg.addColorStop(0.55, '#1b1f44');
+  bg.addColorStop(1, '#542b58');
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+
+  // Ornamental double gold border
+  g.strokeStyle = 'rgba(244,201,107,0.75)';
+  g.lineWidth = 4;
+  g.strokeRect(48, 48, W - 96, H - 96);
+  g.strokeStyle = 'rgba(244,201,107,0.32)';
+  g.lineWidth = 2;
+  g.strokeRect(66, 66, W - 132, H - 132);
+
+  // Stars decoration
+  for (let i = 0; i < 36; i++) {
+    const sx = (i * 197 + 90) % (W - 180) + 90;
+    const sy = (i * 313 + 110) % (H - 220) + 110;
+    const sr = (i % 3) + 1.5;
+    g.fillStyle = i % 2 === 0 ? 'rgba(255,232,176,0.45)' : 'rgba(232,166,181,0.35)';
+    g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI * 2); g.fill();
+  }
+
+  // Heading
+  g.textAlign = 'center';
+  g.fillStyle = '#e8a6b5';
+  g.font = '600 44px Caveat, cursive';
+  g.fillText('a New Year thank you note', W / 2, 195);
+
+  g.fillStyle = '#ffe8b0';
+  g.font = '700 66px Fraunces, Georgia, serif';
+  g.fillText('Happy New Year ' + year, W / 2, 280);
+
+  // Star rating
+  const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+  g.fillStyle = '#f4c96b';
+  g.font = '700 64px sans-serif';
+  g.fillText(stars, W / 2, 385);
+
+  // Message panel
+  g.fillStyle = 'rgba(255,249,239,0.08)';
+  g.strokeStyle = 'rgba(244,201,107,0.45)';
+  g.lineWidth = 2;
+  const px = 110, py = 445, pw = W - 220, ph = 520;
+  g.beginPath();
+  g.roundRect(px, py, pw, ph, 28);
+  g.fill(); g.stroke();
+
+  // Wrap message text
+  g.fillStyle = '#fff9ef';
+  g.font = '500 38px Fraunces, Georgia, serif';
+  const words = message.trim().split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (g.measureText(test).width > pw - 100) {
+      if (line) lines.push(line);
+      line = w;
+    } else line = test;
+  }
+  if (line) lines.push(line);
+  const shown = lines.slice(0, 9);
+  const lh = 52;
+  const startY = py + ph / 2 - ((shown.length - 1) * lh) / 2 + 12;
+  shown.forEach((l, idx) => g.fillText(l, W / 2, startY + idx * lh));
+
+  // Metadata
+  g.fillStyle = '#e8a6b5';
+  g.font = '600 50px Caveat, cursive';
+  g.fillText('from ' + to, W / 2, 1080);
+
+  g.fillStyle = '#ffe8b0';
+  g.font = '600 28px "Plus Jakarta Sans", sans-serif';
+  g.fillText('for ' + from, W / 2, 1135);
+
+  g.fillStyle = 'rgba(185,182,215,0.7)';
+  g.font = '600 22px "Plus Jakarta Sans", sans-serif';
+  g.fillText('YearGifts • ' + new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}), W / 2, 1235);
+
+  return new Promise(resolve => c.toBlob(blob => resolve({blob, dataUrl: c.toDataURL('image/png')}), 'image/png'));
+}
+
+/* ---------- the gift player ---------- */
+function playGift(g, exit) {
+  const player = makePlayer(g.music);
+  const stage = h('div', {className: 'center'});
+  let at = 0, timer = 0, countdownActive = false, opened = 0, reply = '', rating = 5;
+
+  const confirmLeaveCountdown = (action) => {
+    if (at === 1 && countdownActive) {
+      if (!confirm('Countdown chal raha hai. Kya aap sach mein ise chhodna chahte hain?')) return;
+    }
+    action();
+  };
+
+  const back = h('button', {type: 'button', onclick: () => confirmLeaveCountdown(() => go(at - 1))}, '‹ Back');
+  const full = document.documentElement.requestFullscreen && h('button', {
+    type: 'button',
+    onclick: () => {
+      const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(() => toast('Is browser mein Full screen support nahi hai.'));
+    }
+  }, '⛶ Full screen');
+
+  const closeBtn = exit && h('button', {
+    type: 'button',
+    className: 'danger-ghost',
+    onclick: () => confirmLeaveCountdown(() => {
+      clearTimeout(timer);
+      countdownActive = false;
+      player?.stop();
+      bar.remove();
+      exit();
+    })
+  }, 'Close preview');
+
+  // Separated groups so accidental tap next to Full screen is avoided
+  const bar = h('div', {className: 'bar'},
+    h('div', {className: 'group'}, back, player?.button),
+    h('div', {className: 'group'}, full, closeBtn)
+  );
+  document.body.append(bar);
+  app.replaceChildren(stage);
+
+  const next = label => h('button', {type: 'button', onclick: () => go(at + 1)}, label);
+  const title = (small, big) => [h('p', {className: 'script'}, small), h('h1', {tabIndex: -1}, big)];
+
+  const scenes = [
+    () => [
+      h('div', {className: 'lanterns'}, h('i'), h('i'), h('i')),
+      h('div', {className: 'moon'}),
+      ...title('a new year surprise', 'For ' + g.to),
+      h('p', {}, g.line),
+      h('p', {className: 'script'}, 'from ' + g.from),
+      h('button', {type: 'button', onclick: () => { player?.play(); go(1); }}, player ? 'Open with music' : 'Open your gift'),
+      player && h('button', {type: 'button', className: 'ghost', onclick: () => go(1)}, 'Open silently')
+    ],
+    () => {
+      let n = 10;
+      const num = h('div', {className: 'num', role: 'timer'}, h('span', {}, '10'));
+      const statusNote = h('p', {className: 'note'});
+      countdownActive = !still;
+      const step = () => {
+        if (--n <= 0) { countdownActive = false; return go(2); }
+        num.replaceChildren(h('span', {}, String(n)));
+        timer = setTimeout(step, 1000);
+      };
+      if (!still) {
+        timer = setTimeout(step, 1000);
+      } else {
+        statusNote.textContent = 'Reduce Motion on hai, isliye auto-countdown ruka hai. Neeche se aage badhein.';
+      }
+      return [...title('hold on tight', g.year + ' is on its way'), num, statusNote, next('Skip countdown')];
+    },
+    () => {
+      burst(.2, .3); burst(.8, .3); burst(.5, .2);
+      return [
+        h('p', {className: 'script'}, 'midnight!'),
+        h('h1', {className: 'big', tabIndex: -1}, 'Happy New Year ' + g.year + ', ' + g.to + '!'),
+        h('p', {}, g.line),
+        next(g.photos.length ? 'See our year' : 'See your wishes')
+      ];
+    },
+    () => {
+      let i = 0;
+      const frame = h('div', {className: 'center'});
+      const draw = () => frame.replaceChildren(
+        h('figure', {className: 'polaroid'},
+          h('img', {src: g.photos[i].src, alt: g.photos[i].cap || 'Photo ' + (i + 1)}),
+          h('figcaption', {}, g.photos[i].cap)),
+        h('div', {className: 'row'},
+          h('button', {type: 'button', className: 'ghost', 'aria-label': 'Previous photo', disabled: i === 0, onclick: () => { i--; draw(); }}, '‹'),
+          h('span', {}, (i + 1) + ' / ' + g.photos.length),
+          h('button', {type: 'button', className: 'ghost', 'aria-label': 'Next photo', disabled: i === g.photos.length - 1, onclick: () => { i++; draw(); }}, '›')
+        )
+      );
+      draw();
+      return [...title('one memory at a time', 'Your year in photos'), frame, next('See your wishes')];
+    },
+    () => {
+      opened = 0;
+      const done = h('div', {hidden: true}, next('Read your letter'));
+      const grid = h('div', {className: 'balloons'}, g.wishes.map((w, i) => {
+        const b = h('button', {type: 'button', onclick: () => {
+          const r = b.getBoundingClientRect();
+          burst((r.left + r.width / 2) / innerWidth, (r.top + 50) / innerHeight, 45);
+          b.replaceWith(h('div', {className: 'wish', role: 'status'}, w));
+          if (++opened === g.wishes.length) done.hidden = false;
+        }}, h('span', {className: 'balloon', style: 'animation-delay:-' + i * .7 + 's'}), 'Pop wish ' + (i + 1));
+        return b;
+      }));
+      return [...title('pop them one by one', 'Wishes for your ' + g.year), grid, done];
+    },
+    () => {
+      const holder = h('div', {className: 'center'});
+      const open = () => {
+        const cap = g.initial || firstChar(g.letter);
+        const text = g.letter.trim();
+        const rest = g.initial ? text : text.slice(cap.length);
+        holder.replaceChildren(
+          h('article', {className: 'letter'},
+            h('span', {className: 'cap'}, cap),
+            rest,
+            h('span', {className: 'sign'}, g.sign || g.from)
+          ),
+          next('Send your reply')
+        );
+      };
+      holder.append(
+        h('button', {type: 'button', className: 'envelope', 'aria-label': 'Open the letter', onclick: open}, h('b', {}, firstChar(g.to))),
+        h('p', {}, 'Tap the seal')
+      );
+      return [...title('sealed for you', 'The first letter of ' + g.year), holder];
+    },
+    () => {
+      burst(.3, .25); timer = setTimeout(() => burst(.7, .2), 600);
+      const starRow = h('div', {className: 'stars', role: 'radiogroup', 'aria-label': 'Star rating'});
+      const drawStars = () => starRow.replaceChildren(...[1,2,3,4,5].map(n =>
+        h('button', {
+          type: 'button',
+          className: n <= rating ? 'active' : '',
+          'aria-label': n + ' star',
+          onclick: () => { rating = n; drawStars(); }
+        }, '★')
+      ));
+      drawStars();
+
+      const box = h('textarea', {rows: 4, maxLength: 600, id: 'reply', placeholder: 'Write a short New Year message back...', value: reply, oninput: () => { reply = box.value; status.textContent = ''; }});
+      const status = h('p', {className: 'note', role: 'status'});
+      const cardOut = h('div', {className: 'center', hidden: true});
+      const message = () => box.value.trim()
+        ? 'New Year reply from ' + g.to + ' to ' + g.from + ' (' + '★'.repeat(rating) + '):\n\n' + box.value.trim()
+        : (status.textContent = 'Pehle apna reply likhein.', '');
+
+      const makeCard = async () => {
+        if (!box.value.trim()) { status.textContent = 'Feedback card banane se pehle message likhein.'; return; }
+        status.textContent = 'Feedback card ban raha hai...';
+        const {blob, dataUrl} = await renderFeedbackCard({to: g.to, from: g.from, year: g.year, rating, message: box.value.trim()});
+        const file = new File([blob], 'YearGifts-Feedback-Card.png', {type: 'image/png'});
+        const dlBtn = h('a', {className: 'btn', href: dataUrl, download: 'YearGifts-Feedback-Card.png'}, 'Download PNG Card');
+        const shBtn = h('button', {
+          type: 'button',
+          className: 'ghost',
+          onclick: () => {
+            if (navigator.canShare?.({files: [file]})) {
+              navigator.share({files: [file], text: 'New Year feedback card for ' + g.from}).catch(() => {});
+            } else {
+              download('YearGifts-Feedback-Card.png', blob, 'image/png');
+              toast('Direct share supported nahi hai — PNG download ho gaya.');
+            }
+          }
+        }, 'Share PNG Card');
+        cardOut.replaceChildren(
+          h('img', {className: 'preview-card', src: dataUrl, alt: 'Feedback card preview'}),
+          h('div', {className: 'row'}, dlBtn, shBtn)
+        );
+        cardOut.hidden = false;
+        status.textContent = 'Aapka PNG feedback card taiyaar hai!';
+      };
+
+      return [
+        ...title('cheers!', 'Send your wishes back'),
+        h('section', {className: 'card'},
+          h('label', {}, 'Gift kaisa laga?'),
+          starRow,
+          h('label', {htmlFor: 'reply'}, 'Your reply to ' + g.from),
+          box,
+          h('div', {className: 'row'},
+            h('button', {type: 'button', onclick: () => { const m = message(); if (m) window.open('https://wa.me/?text=' + encodeURIComponent(m), '_blank', 'noopener'); }}, 'Send on WhatsApp'),
+            h('button', {type: 'button', className: 'ghost', onclick: makeCard}, 'Create PNG Card')
+          ),
+          status,
+          cardOut
+        ),
+        h('button', {type: 'button', className: 'ghost', onclick: () => go(0)}, 'Watch again')
+      ];
+    }
+  ];
+
+  function go(n) {
+    clearTimeout(timer);
+    countdownActive = false;
+    if (n === 3 && !g.photos.length) n = n > at ? 4 : 2;
+    at = Math.max(0, Math.min(scenes.length - 1, n));
+    back.hidden = at === 0;
+    stage.replaceChildren(h('div', {className: 'center scene', style: 'width:100%'}, scenes[at]()));
+    scrollTo(0, 0);
+    stage.querySelector('h1')?.focus({preventScroll: true});
+  }
+  go(0);
+}
+
+addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; });
+
+function download(name, content, type) {
+  const blob = content instanceof Blob ? content : new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = h('a', {href: url, download: name});
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 600000);
+  return url;
+}
+
+/* ---------- the creator ---------- */
+function creator() {
+  const g = {to: '', from: '', line: '', year: String(new Date().getFullYear() + (new Date().getMonth() > 5 ? 1 : 0)), wishes: ['', '', '', ''], photos: [], letter: '', initial: '', sign: '', music: null};
+  try { Object.assign(g, JSON.parse(localStorage.getItem('yeargifts-text')) || {}); } catch {}
+  const saveMedia = () => { if (ready) idb('readwrite', st => st.put({photos: g.photos, music: g.music}, 'draft')).catch(() => {}); };
+  let ready = false;
+  const keep = () => { try { const {photos, music, ...text} = g; localStorage.setItem('yeargifts-text', JSON.stringify(text)); } catch {} };
+  const field = (label, key, max, area) => {
+    const input = h(area ? 'textarea' : 'input', {value: g[key], maxLength: max, rows: 7, oninput: () => { g[key] = input.value; keep(); }});
+    return h('label', {}, label, input);
+  };
+
+  const wishes = h('div');
+  const drawWishes = () => wishes.replaceChildren(
+    ...g.wishes.map((w, i) => {
+      const input = h('input', {value: w, maxLength: 160, oninput: () => { g.wishes[i] = input.value; keep(); }});
+      return h('div', {}, h('label', {}, 'Wish ' + (i + 1), input),
+        g.wishes.length > 1 && h('button', {type: 'button', className: 'ghost', onclick: () => { g.wishes.splice(i, 1); keep(); drawWishes(); }}, 'Remove wish ' + (i + 1)));
+    }),
+    h('div', {className: 'row'}, h('button', {type: 'button', className: 'ghost', disabled: g.wishes.length >= 8, onclick: () => { g.wishes.push(''); drawWishes(); }}, 'Add wish')));
+
+  const photos = h('div');
+  const drawPhotos = () => (saveMedia(), photos.replaceChildren(...g.photos.map((p, i) => {
+    const cap = h('input', {value: p.cap, maxLength: 80, 'aria-label': 'Caption ' + (i + 1), placeholder: 'Caption ' + (i + 1), oninput: () => { p.cap = cap.value; saveMedia(); }});
+    const swap = d => { [g.photos[i], g.photos[i + d]] = [g.photos[i + d], g.photos[i]]; drawPhotos(); };
+    return h('section', {className: 'card'}, h('img', {className: 'thumb', src: p.src, alt: 'Photo ' + (i + 1)}), cap,
+      h('div', {className: 'row'},
+        h('button', {type: 'button', className: 'ghost', disabled: i === 0, onclick: () => swap(-1)}, 'Up'),
+        h('button', {type: 'button', className: 'ghost', disabled: i === g.photos.length - 1, onclick: () => swap(1)}, 'Down'),
+        h('button', {type: 'button', className: 'ghost', onclick: () => { g.photos.splice(i, 1); drawPhotos(); }}, 'Remove')));
+  })));
+
+  const error = h('p', {role: 'alert', style: 'color:#ffc2cf;font-weight:600'});
+  async function addPhotos(input) {
+    error.textContent = '';
+    for (const file of input.files) {
+      if (g.photos.length >= 6) { error.textContent = 'Only 6 photos fit. The rest were not added.'; break; }
+      try {
+        const bmp = await createImageBitmap(file);
+        const s = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+        const c = h('canvas', {width: Math.round(bmp.width * s), height: Math.round(bmp.height * s)});
+        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+        bmp.close?.();
+        if (g.photos.length >= 6) { error.textContent = 'Only 6 photos fit. The rest were not added.'; break; }
+        g.photos.push({src: c.toDataURL('image/jpeg', .8), cap: ''});
+      } catch { error.textContent = 'Could not read ' + file.name + '. Use a JPG, PNG or WebP.'; }
+      drawPhotos();
+    }
+    drawPhotos();
+    input.value = '';
+  }
+
+  const music = h('div');
+  function drawMusic() {
+    saveMedia();
+    if (!g.music) return music.replaceChildren(h('p', {className: 'note'}, 'No song added.'));
+    const m = g.music;
+    const audio = h('audio', {controls: true, src: m.src});
+    const num = (label, key) => {
+      const i = h('input', {type: 'number', min: 0, step: 1, value: m[key] || '', oninput: () => m[key] = Number(i.value) || 0});
+      return h('div', {}, h('label', {}, label, i), h('button', {type: 'button', className: 'ghost', onclick: () => { m[key] = Math.floor(audio.currentTime); i.value = m[key]; saveMedia(); }}, 'Use current time'));
+    };
+    const range = h('div', {hidden: !m.part}, num('Start (seconds)', 'start'), num('End (seconds)', 'end'));
+    const pick = (label, part) => h('label', {}, h('input', {type: 'radio', name: 'part', checked: !!m.part === part, onchange: () => { m.part = part; range.hidden = !part; saveMedia(); }}), label);
+    music.replaceChildren(h('p', {}, m.name), audio, pick('Play the whole song', false), pick('Play only a part', true), range,
+      h('button', {type: 'button', className: 'ghost', onclick: () => { g.music = null; drawMusic(); }}, 'Remove song'));
+  }
+  function addSong(input) {
+    const file = input.files[0];
+    error.textContent = '';
+    if (!file) return;
+    input.value = '';
+    if (file.size > 12e6) return fail('That song is over 12 MB. Choose a smaller MP3.');
+    const ext = file.name.split('.').pop().toLowerCase();
+    const type = {mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg'}[ext];
+    if (!type) return fail('Use an MP3 or M4A song (WAV, AAC and OGG also accepted).');
+    const r = new FileReader();
+    r.onerror = () => fail('Could not read that song.');
+    r.onload = () => {
+      const src = 'data:' + type + r.result.slice(r.result.indexOf(';'));
+      const probe = new Audio();
+      probe.onloadedmetadata = () => { g.music = {src, type, ext, name: file.name, duration: probe.duration, part: false, start: 0, end: 0}; drawMusic(); };
+      probe.onerror = () => fail('This browser cannot play that file. Try an MP3.');
+      probe.src = src;
+    };
+    r.readAsDataURL(file);
+  }
+
+  function build() {
+    const out = {...g, to: g.to.trim(), from: g.from.trim(), line: g.line.trim(), wishes: g.wishes.map(w => w.trim()).filter(Boolean)};
+    const missing = [['their name', out.to], ['your name', out.from], ['the first line', out.line], ['at least one wish', out.wishes.length], ['the letter', out.letter.trim()]].filter(x => !x[1]).map(x => x[0]);
+    if (missing.length) return fail('Please add: ' + missing.join(', ') + '.');
+    if (out.music) {
+      const m = out.music;
+      if (m.part && !(m.end > m.start)) return fail('Song part: the end must be after the start.');
+      if (m.part && m.duration && m.start >= m.duration) return fail('Song part: the start is past the end of the song.');
+      out.music = {src: m.src, start: m.part ? m.start : 0, end: m.part ? m.end : 0};
+    }
+    error.textContent = '';
+    return out;
+  }
+  function fail(text) { error.textContent = text; error.scrollIntoView({block: 'center'}); return null; }
+
+  function exportGift(name) {
+    const gift = build();
+    if (!gift) return;
+    const json = JSON.stringify(gift).replace(/</g, '\\u003c');
+    const html = SOURCE.replace(/(<script id="gift-data" type="application\/json">)null(<\/script>)/, (_, a, b) => a + json + b);
+    const file = name || 'gift-for-' + gift.to + '.html';
+    const url = download(file, html, 'text/html');
+    const share = new File([html], file, {type: 'text/html'});
+    result.replaceChildren(
+      h('h2', {}, 'Your gift file is ready'),
+      h('p', {}, 'Single-file mode: is file ko GitHub Pages ya Netlify par upload karke link bana sakte hain.'),
+      h('a', {className: 'btn', href: url, download: file}, 'Download ' + file),
+      navigator.canShare?.({files: [share]}) && h('button', {type: 'button', className: 'ghost', onclick: () => navigator.share({files: [share]}).catch(() => {})}, 'Share the file'),
+      h('p', {className: 'note'}, 'Nothing downloading? Open this page in Chrome from a web link.'));
+    result.hidden = false;
+    result.scrollIntoView({block: 'center'});
+  }
+  const result = h('section', {className: 'card center wide', hidden: true, role: 'status'});
+
+  let busy = false, last = null;
+  async function publish(btn) {
+    if (busy) return;
+    const gift = build();
+    if (!gift) return;
+    if (!SUPABASE_URL || !SUPABASE_KEY) return fail('Publishing is not set up yet. Add your Supabase URL and key in index.html.');
+    const print = JSON.stringify(gift);
+    const show = url => {
+      link.value = url;
+      result.replaceChildren(h('h2', {}, 'Your gift link is ready'), h('a', {href: url, target: '_blank', rel: 'noopener', style: 'color:#ffe8b0'}, url),
+        h('p', {className: 'note'}, 'Anyone with this link can open the gift. Share it below.'));
+      result.hidden = false; result.scrollIntoView({block: 'center'});
+    };
+    if (last?.print === print) return show(last.url);
+    busy = true; btn.disabled = true;
+    try {
+      const id = crypto.randomUUID();
+      const out = {...gift};
+      if (gift.music) {
+        btn.textContent = 'Uploading song…';
+        const {type, ext} = g.music;
+        const blob = await (await fetch(gift.music.src)).blob();
+        await upload(id + '/song.' + ext, blob, type);
+        out.music = {...gift.music, src: publicUrl(id + '/song.' + ext)};
+      }
+      btn.textContent = 'Saving gift…';
+      await upload(id + '/gift.json', new Blob([JSON.stringify(out)], {type: 'application/json'}), 'application/json');
+      const url = location.origin + location.pathname + '?gift=' + id;
+      last = {print, url};
+      show(url);
+    } catch (e) {
+      fail('Not published: ' + (e instanceof TypeError ? 'no connection to the server. Check your internet and try again.' : e.message));
+    } finally { busy = false; btn.disabled = false; btn.textContent = 'Create gift link'; }
+  }
+
+  const link = h('input', {type: 'url', placeholder: 'https://...'});
+  const share = base => () => {
+    const url = link.value.trim();
+    let ok = false; try { ok = new URL(url).protocol === 'https:'; } catch {}
+    if (!ok) return fail('Create your gift link first, or paste a full https link.');
+    const text = 'A New Year surprise for you 🎁';
+    if (!base) return navigator.share ? navigator.share({text, url}).catch(e => { if (e.name !== 'AbortError') fail('Sharing failed. Copy the link from the box.'); }) : navigator.clipboard.writeText(url).then(() => error.textContent = 'Link copied.', () => fail('Copy the link from the box.'));
+    window.open(base.replace('{u}', encodeURIComponent(url)).replace('{t}', encodeURIComponent(text)), '_blank', 'noopener');
+  };
+  const sbtn = (label, base) => h('button', {type: 'button', className: 'ghost', onclick: share(base)}, label);
+  const card = (name, ...kids) => h('section', {className: 'card'}, h('h2', {}, name), ...kids);
+
+  const form = h('div', {className: 'form'},
+    location.protocol.startsWith('http') ? null : h('p', {className: 'note wide', role: 'note'}, 'Opened as a file: downloads and sharing may not work here. Open it from a web link.'),
+    h('div', {className: 'center'},
+      h('p', {className: 'script'}, 'make someone’s midnight'),
+      h('h1', {}, 'YearGifts Generator'),
+      h('p', {className: 'note'}, 'Occasion: New Year (Birthday template baad mein add hoga)')),
+    card('Names', field('Their name', 'to', 40), field('Your name', 'from', 40), field('The first line', 'line', 140), field('Year', 'year', 4)),
+    card('Wishes in balloons', wishes),
+    card('Your year in photos', h('label', {}, 'Add up to 6 photos', h('input', {type: 'file', accept: 'image/*', multiple: true, onchange: e => addPhotos(e.target)})), photos),
+    card('The first letter of the year', field('Your letter', 'letter', 3000, true), field('Big first letter (blank = first letter you wrote)', 'initial', 2), field('Signature', 'sign', 60)),
+    card('Music', h('label', {}, 'Your song (MP3, up to 12 MB)', h('input', {type: 'file', accept: 'audio/*', onchange: e => addSong(e.target)})), h('p', {className: 'note'}, 'Only use music you are allowed to share.'), music),
+    error,
+    h('div', {className: 'center'},
+      h('button', {type: 'button', className: 'ghost', onclick: () => { const gift = build(); if (gift) { form.remove(); playGift(gift, () => { app.replaceChildren(form); }); } }}, '▶ Preview'),
+      h('button', {type: 'button', onclick: e => publish(e.currentTarget)}, 'Create gift link'),
+      h('button', {type: 'button', className: 'ghost', onclick: () => exportGift()}, 'Create gift (as a file)')),
+    result,
+    card('Share your link', h('p', {className: 'note'}, 'Your link appears here after you tap Create gift link.'), h('label', {}, 'Your gift link', link),
+      h('div', {className: 'row'}, sbtn('WhatsApp', 'https://wa.me/?text={t}%20{u}'), sbtn('Telegram', 'https://t.me/share/url?url={u}&text={t}'),
+        sbtn('Facebook', 'https://www.facebook.com/sharer/sharer.php?u={u}'), sbtn('X', 'https://twitter.com/intent/tweet?url={u}&text={t}'),
+        sbtn('Email', 'mailto:?subject={t}&body={u}'), sbtn('More / copy', ''))));
+  drawWishes();
+  app.replaceChildren(form);
+  idb('readonly', st => st.get('draft')).catch(() => null).then(d => {
+    if (d && !g.photos.length && !g.music) { g.photos = d.photos || []; g.music = d.music || null; }
+    ready = true; drawPhotos(); drawMusic();
+  });
+}
+
+const publicUrl = path => SUPABASE_URL + '/storage/v1/object/public/' + BUCKET + '/' + path;
+async function upload(path, blob, type) {
+  const headers = {apikey: SUPABASE_KEY, 'Content-Type': type};
+  if (SUPABASE_KEY.startsWith('eyJ')) headers.Authorization = 'Bearer ' + SUPABASE_KEY;
+  const res = await fetch(SUPABASE_URL + '/storage/v1/object/' + BUCKET + '/' + path, {method: 'POST', headers, body: blob});
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || 'server error ' + res.status);
+}
+function idb(mode, run) {
+  return new Promise((ok, no) => {
+    const open = indexedDB.open('yeargifts', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('d');
+    open.onerror = () => no(open.error);
+    open.onsuccess = () => { const tx = open.result.transaction('d', mode); const req = run(tx.objectStore('d')); tx.oncomplete = () => { ok(req.result); open.result.close(); }; tx.onerror = () => no(tx.error); };
+  });
+}
+async function openGift(id) {
+  const screen = (msg, retry) => app.replaceChildren(h('div', {className: 'center'}, h('h1', {}, msg),
+    retry && h('button', {type: 'button', onclick: () => openGift(id)}, 'Try again'),
+    h('a', {className: 'btn', href: location.pathname}, 'Make your own gift')));
+  if (!/^[0-9a-f-]{36}$/.test(id) || !SUPABASE_URL) return screen('This gift link is not valid');
+  app.replaceChildren(h('div', {className: 'center', role: 'status'}, h('h1', {}, 'Opening your gift…')));
+  let gift;
+  try {
+    const res = await fetch(publicUrl(id + '/gift.json'));
+    if (res.status === 400 || res.status === 404) return screen('This gift was not found or has been removed');
+    if (!res.ok) throw new Error();
+    gift = await res.json();
+    if (!gift?.to || !Array.isArray(gift.wishes) || !Array.isArray(gift.photos)) return screen('This gift is damaged');
+  } catch { return screen('Could not load your gift', true); }
+  playGift(gift);
+}
+
+const giftId = new URLSearchParams(location.search).get('gift');
+if (saved) playGift(saved); else if (giftId !== null) openGift(giftId); else creator();
+</script>
+</body>
+</html>
