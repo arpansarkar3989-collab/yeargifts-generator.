@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A personalised New Year gift with wishes, photos, music and a letter.">
+<meta property="og:title" content="A New Year surprise for you">
+<meta property="og:description" content="Open your personalised New Year gift.">
+<title>YearGifts Generator — New Year Edition</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Dancing+Script:wght@500&family=Plus+Jakarta+Sans:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff9ef;background:linear-gradient(170deg,#101329,#171b3b 55%,#542b58) fixed #101329;font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-wrap:anywhere}
+main{overflow-x:clip;max-width:30rem;margin:0 auto;padding:16px 16px 110px}
+h1,h2{font-family:Fraunces,Georgia,serif;color:#ffe8b0;line-height:1.15;margin:.4em 0}
+h1:focus{outline:none}
+.script{font-family:Caveat,cursive;color:#e8a6b5;font-size:1.5rem;margin:0}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+button,.btn{min-height:46px;min-width:46px;padding:8px 20px;border-radius:99px;border:1px solid #f4c96b;background:#f4c96b;color:#24233a;font:600 1rem 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ghost{background:transparent;color:#ffe8b0}
+.danger-ghost{background:transparent;color:#ffc2cf;border-color:#ffc2cf88}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e8a6b5;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,textarea{width:100%;padding:11px;border-radius:12px;border:1px solid #b9b6d7;background:#fff9ef;color:#24233a;font:inherit}
+input[type=checkbox],input[type=radio]{width:auto;margin-right:8px}
+section.card{background:#ffffff12;border:1px solid #f4c96b55;border-radius:18px;padding:14px;margin:14px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.note{color:#b9b6d7;font-size:.85rem;margin:4px 0}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#171b3bf0;border:1px solid #f4c96b;color:#ffe8b0;padding:8px 16px;border-radius:99px;font-size:.9rem;z-index:20;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0006}
+.thumb{width:64px;height:64px;object-fit:cover;border-radius:8px}
+audio{width:100%}
+.scene{animation:rise .6s ease-out}
+.moon{width:130px;height:130px;border-radius:50%;box-shadow:-30px 14px 0 0 #f4c96b inset,0 0 50px #f4c96b44;transform:rotate(-15deg)}
+.lanterns{display:flex;gap:28px}.lanterns i{width:34px;height:46px;border-radius:40%;background:linear-gradient(#f4c96b,#e8a6b5);box-shadow:0 0 24px #f4c96b88;animation:sway 3s ease-in-out infinite alternate}.lanterns i:nth-child(2){animation-delay:-1.4s;margin-top:24px}
+.num{font:700 8rem/1.3 Fraunces,Georgia,serif;color:#f4c96b;width:220px;height:220px;border-radius:50%;border:4px dotted #f4c96b;display:grid;place-items:center}
+.num span{animation:pop .9s ease-out}
+.big{font:700 clamp(2.4rem,11vw,3.4rem)/1.1 Fraunces,Georgia,serif;color:#f4c96b;text-shadow:0 0 30px #f4c96b66;margin:0}
+.polaroid{background:#fff9ef;color:#24233a;padding:12px 12px 8px;border-radius:6px;width:min(100%,320px);box-shadow:10px 10px 0 -2px #b9b6d7,0 18px 40px #0007;transform:rotate(-2deg);animation:deal .5s ease-out;margin:0}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#171b3b}
+.polaroid figcaption{font:600 1.5rem/1.2 Caveat,cursive;padding:6px}
+.balloons{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.balloons button{display:block;background:none;border:0;color:#ffe8b0;padding:4px;border-radius:16px;min-height:180px}
+.balloon{display:block;margin:0 auto 26px;width:78px;height:98px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff5d5,#f4c96b 40%,#c99532);position:relative;animation:bob 2.6s ease-in-out infinite alternate}
+.balloon:after{content:'';position:absolute;left:50%;top:97px;height:34px;border-left:1px solid #b9b6d7}
+.wish{display:grid;place-items:center;min-height:160px;border:1px solid #f4c96b;border-radius:16px;padding:12px;background:#ffffff14;animation:pop .5s ease-out}
+.envelope{width:260px;height:170px;border-radius:12px;background:linear-gradient(160deg,#fff9ef 49%,#e9d9b8 50%,#fff3da);position:relative;cursor:pointer;border:0;padding:0}
+.envelope b{position:absolute;left:calc(50% - 32px);top:54px;width:64px;height:64px;border-radius:50%;background:#8d3153;color:#ffe8b0;font:700 1.8rem/64px Fraunces,Georgia,serif;box-shadow:0 4px 10px #0005}
+.letter{background:#fff9ef;color:#24233a;border-radius:14px;padding:22px;text-align:left;width:100%;font-family:Fraunces,Georgia,serif;font-size:1.1rem;white-space:pre-wrap;animation:unfold .8s ease-out;transform-origin:top}
+.letter .cap{float:left;font-size:5rem;line-height:.9;font-weight:700;color:#542b58;padding:4px 8px 0 0}
+.sign{display:block;text-align:right;font:600 2rem Caveat,cursive;color:#8d3153;clear:both}
+.bar{position:fixed;bottom:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;z-index:10;max-width:44rem;margin:0 auto;pointer-events:none}
+.bar .group{display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
+.bar button{background:#171b3bee;color:#ffe8b0;padding:8px 14px;min-height:44px;font-size:.92rem;backdrop-filter:blur(6px)}
+.stars{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.stars button{min-width:46px;min-height:46px;padding:4px;font-size:1.6rem;background:#ffffff12;color:#b9b6d7;border-color:#f4c96b44}
+.stars button.active{color:#f4c96b;border-color:#f4c96b;background:#f4c96b22}
+.preview-card{width:100%;max-width:340px;border-radius:14px;border:1px solid #f4c96b66;box-shadow:0 12px 32px #0008;margin-top:8px}
+canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+[hidden]{display:none!important}
+.form{display:grid;gap:0 16px}.form>*{min-width:0}
+@media (min-width:800px){html{font-size:18px}main{max-width:64rem}.form{grid-template-columns:1fr 1fr;align-items:start}.form>.center,.form>[role=alert],.form>.wide{grid-column:1/-1}.scene>p,.scene>textarea,.scene>.letter,.scene>.card{max-width:36rem;width:100%}.polaroid{width:min(100%,420px)}.balloons{grid-template-columns:repeat(4,1fr)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes bob{to{transform:translateY(-12px) rotate(4deg)}}
+@keyframes deal{from{opacity:0;transform:translateX(60px) rotate(9deg)}}
+@keyframes unfold{from{opacity:0;transform:scaleY(.1)}}
+/* ---------- recipient scene restyle (0, 3, 5) ---------- */
+[data-scene="0"]::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none' fill='none' stroke='%23e9c38b' opacity='.3'><path d='M0 30Q80 190 400 20M0 130Q190 230 400 90M150 200Q260 100 400 130'/></svg>") bottom/100% 38% no-repeat,radial-gradient(circle at 8% 27%,#ffe8b0 2px,transparent 3px),radial-gradient(circle at 86% 7%,#ffe8b0 2px,transparent 3px),radial-gradient(circle at 93% 19%,#ffe8b0 1px,transparent 2px),radial-gradient(circle at 12% 62%,#ffe8b0 1px,transparent 2px),radial-gradient(circle at 82% 48%,#ffe8b0 1px,transparent 2px),radial-gradient(circle at 68% 13%,#ffe8b0 1px,transparent 2px),radial-gradient(circle at 4% 45%,#ffe8b0 1px,transparent 2px),radial-gradient(circle at 95% 72%,#ffe8b0 1px,transparent 2px)}
+[data-scene="0"] .scene{gap:10px}
+.crescent{align-self:flex-start;width:58px;height:58px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23ffe0a3' d='M55 5C25 12 10 45 25 70s50 30 70 12C70 92 42 82 32 60S32 20 55 5z'/></svg>") center/contain no-repeat;filter:drop-shadow(0 0 12px #f4c96b88)}
+.giftbox{width:min(70%,240px);aspect-ratio:200/130;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130' fill='none' stroke='%23e9c38b' stroke-width='1.3'><ellipse cx='100' cy='88' rx='94' ry='24' opacity='.45' transform='rotate(-5 100 88)'/><path opacity='.35' d='M38 88a62 62 0 01124 0'/><path d='M62 50h76v18H62zM68 68v44h64V68M94 50v62M106 50v62M100 48C80 20 62 30 72 42s28 6 28 6M100 48c20-28 38-18 28-6s-28 6-28 6'/><path fill='%23ffe8b0' stroke='none' d='M100 6l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM166 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM30 56l2 4 4 2-4 2-2 4-2-4-4-2 4-2z'/></svg>") center/contain no-repeat;filter:drop-shadow(0 0 8px #f4c96b77);animation:float 3s ease-in-out infinite alternate}
+[data-scene="0"] h1{margin:0;font-weight:500;font-size:clamp(3rem,16vw,4.6rem);max-width:100%}
+[data-scene="0"] h1 small{display:block;font:500 .7em/1 'Dancing Script',cursive}
+[data-scene="0"] .from{font:500 2rem/1.3 'Dancing Script',cursive;color:#efb7ad}
+.rule{display:flex;align-items:center;gap:10px;width:min(80%,300px);color:#f4c96b;font-size:1rem}
+.rule:before,.rule:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#e9c38b)}
+.rule:after{transform:scaleX(-1)}
+[data-scene="0"] button{width:min(100%,280px);min-height:56px;font-family:Fraunces,Georgia,serif;font-size:1.2rem}
+[data-scene="0"] button:not(.ghost),[data-scene="3"] .scene>button{background:linear-gradient(110deg,#eebc70,#ffe3a6 50%,#eebc70);box-shadow:0 0 28px #f4c96b55}
+[data-scene="3"]{position:relative;z-index:2}
+[data-scene="3"]::before,[data-scene="3"]::after{content:'';position:fixed;inset:-20px 0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 8% 27%,#ffe8b0 2px,transparent 3px),radial-gradient(circle at 86% 7%,#ffe8b0 2px,transparent 3px),radial-gradient(circle at 93% 19%,#ffe8b0 1px,transparent 2px),radial-gradient(circle at 12% 62%,#ffe8b0 1px,transparent 2px),radial-gradient(circle at 82% 48%,#ffe8b0 1px,transparent 2px),radial-gradient(circle at 68% 13%,#ffe8b0 1px,transparent 2px),radial-gradient(circle at 4% 45%,#ffe8b0 1px,transparent 2px),radial-gradient(circle at 95% 72%,#ffe8b0 1px,transparent 2px);animation:float 4s ease-in-out infinite alternate}
+[data-scene="3"]::after{transform:scaleX(-1);animation-delay:-2s;opacity:.6;filter:hue-rotate(-40deg)}
+[data-scene="3"] .script{font:500 2.4rem/1.2 'Dancing Script',cursive}
+[data-scene="3"] h1{margin:0;font-weight:500;font-size:clamp(2rem,9.5vw,3rem)}
+[data-scene="3"] h1 small{display:block;font-size:.8em}
+[data-scene="3"] .polaroid{width:min(100%,380px);padding:14px 14px 8px;background:#f8ead9;margin:8px 0}
+[data-scene="3"] figcaption{font:500 1.6rem/1.3 'Dancing Script',cursive;min-height:2.6rem}
+[data-scene="3"] .row{align-items:center;gap:28px}
+[data-scene="3"] .row button{width:54px;height:54px;padding:0;font-size:1.8rem}
+[data-scene="3"] .scene>button,[data-scene="5"] .scene button:not(.envelope){min-height:54px;padding:8px 36px;font-family:Fraunces,Georgia,serif;font-size:1.2rem}
+[data-scene="5"] .script{font-size:1.9rem}
+[data-scene="5"] h1{font-weight:500;font-size:clamp(2.2rem,11vw,3.4rem);max-width:11em}
+[data-scene="5"] .envelope{width:min(92vw,360px);height:auto;aspect-ratio:10/7;margin:44px 0 30px;border-radius:6px;transform:rotate(-4deg);background:linear-gradient(to top right,transparent calc(50% - 1px),#d9c3a5 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#d9c3a5 50%,transparent calc(50% + 1px)),#f8ead9;box-shadow:0 18px 40px #0008,0 0 60px #f4c96b44}
+[data-scene="5"] .envelope:before{content:'';position:absolute;inset:0;border-radius:6px;background:linear-gradient(#fdf1e1,#f5e3cb);clip-path:polygon(0 0,100% 0,50% 66%);filter:drop-shadow(0 3px 2px #8a684055)}
+[data-scene="5"] .envelope b{top:calc(64% - 36px);left:calc(50% - 36px);width:72px;height:72px;line-height:64px;border:4px solid #a94743;background:#8f302f;color:#f3d3b0;box-shadow:0 4px 10px #0006,inset 0 0 0 2px #6f2024;animation:glow 2s ease-in-out infinite alternate}
+[data-scene="3"] .polaroid img{max-height:none}
+[data-scene="3"] .scene{gap:6px}
+[data-scene="3"] .script,[data-scene="3"] .row{margin:0}
+@media (max-height:860px){[data-scene="0"] .scene{gap:4px}.giftbox{width:150px}.crescent{width:40px;height:40px;margin-bottom:-24px}[data-scene="0"] p{margin:0}[data-scene="0"] h1{font-size:clamp(2.6rem,13vw,3.6rem)}[data-scene="0"] button{min-height:48px}}
+@keyframes float{to{translate:0 -10px}}
+@keyframes glow{to{box-shadow:0 0 0 12px #f4c96b22,0 0 28px #f4c96b88}}
+/* ---------- midnight celebration (Crimson Blossom) ---------- */
+.celebrate{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 85% 48% at 50% 60%,#7a0524 0%,#4a0318 38%,#22010b 72%,#140006 100%);animation:fadein 1.2s ease-out}
+.celebrate canvas,.celebrate .garden{position:absolute;inset:0;width:100%;height:100%}
+.celebrate .fireworks{z-index:1}.celebrate .garden{z-index:2}.celebrate .hearts{z-index:3}
+.flower{position:absolute;transform-origin:50% 100%;animation:emerge var(--grow) cubic-bezier(.22,1,.36,1) var(--delay) both,flowersway var(--sway) ease-in-out calc(var(--delay) + var(--grow)) infinite}
+.flower .react{width:100%;height:100%;transform-origin:50% 92%;transition:transform 1s cubic-bezier(.18,.72,.24,1)}
+.flower svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 12px #ff2d5f55)}
+.flower .stem{stroke-dasharray:400;animation:stem var(--grow) ease-out var(--delay) both}
+.flower .leaf{transform-box:fill-box;transform-origin:100% 100%;animation:leaf 1.15s cubic-bezier(.2,.8,.25,1) calc(var(--delay) + .9s) both}
+.flower .leaf.right{transform-origin:0 100%}
+.flower .head{transform-box:fill-box;transform-origin:center;animation:bloom 1.7s cubic-bezier(.16,1,.3,1) calc(var(--delay) + 1.1s) both}
+.flower .petals{transform-origin:120px 122px;animation:petals 1.9s cubic-bezier(.16,1,.3,1) calc(var(--delay) + 1.25s) both}
+[data-scene="2"] .scene{animation:none;gap:14px;padding-top:max(3vh,8px)}
+[data-scene="2"] .script{font-size:1.9rem;animation:riseIn .8s .4s both}
+[data-scene="2"] h1.big{font-size:clamp(2.3rem,11.4vw,3.6rem);color:#f9c964;text-shadow:0 2px 6px #1400069c,0 0 16px #140006cc,0 0 34px #f4c96b66;animation:riseIn 1.1s 2.6s both}
+[data-scene="2"] h1.big span{display:block}
+[data-scene="2"] p:not(.script){margin:0;text-shadow:0 1px 8px #140006;animation:riseIn .8s 3.3s both}
+[data-scene="2"] .scene>button{min-height:56px;padding:8px 34px;background:#f9c964;border-color:#f9c964;animation:riseIn .8s 3.6s both}
+@media (max-height:520px){[data-scene="2"] .scene{gap:6px;padding-top:0}[data-scene="2"] .script{font-size:1.3rem}[data-scene="2"] h1.big{font-size:2rem}[data-scene="2"] .scene>button{min-height:46px}.celebrate .garden{opacity:.85}}
+@keyframes fadein{from{opacity:0}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes emerge{from{opacity:0;transform:translateY(40px) scaleY(.75)}}
+@keyframes flowersway{0%,100%{transform:rotate(0)}25%{transform:rotate(1.4deg)}75%{transform:rotate(-1.4deg)}}
+@keyframes stem{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+@keyframes leaf{from{opacity:0;transform:scale(.1)}}
+@keyframes bloom{from{opacity:0;transform:scale(.06) rotate(-14deg)}68%{opacity:1;transform:scale(1.045) rotate(2deg)}}
+@keyframes petals{from{transform:scale(.35) rotate(-28deg)}}
+/* ---------- tappable photo ---------- */
+[data-scene="3"] .photo-tap{display:block;position:relative;width:100%;min-height:0;padding:0;border:0;border-radius:4px;overflow:hidden;background:#171b3b;color:#ffe8b0;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease}
+.photo-tap img,.photo-tap .photo-missing{display:block;pointer-events:none}
+.photo-missing{aspect-ratio:4/5;display:grid;place-content:center;padding:16px;font-weight:400}
+@media (hover:hover){[data-scene="3"] .photo-tap:not([aria-disabled="true"]):hover{box-shadow:0 0 0 3px #f4c96b,0 0 22px #f4c96b77}}
+[data-scene="3"] .photo-tap:active{transform:scale(.975)}
+[data-scene="3"] .photo-tap[aria-disabled="true"]{cursor:default}
+.sound{position:fixed;top:10px;right:10px;z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sound-toggle{width:44px;min-height:44px;padding:0;background:#22010bd9}
+.sound-panel{display:grid;gap:8px;width:220px;padding:12px;border-radius:16px;background:#22010bf2;border:1px solid #f4c96b88}
+.sound-panel input{padding:0;accent-color:#f4c96b;min-height:32px}
+.letter .cap{animation:capglow 1.6s .6s ease-in-out 2}
+@keyframes capglow{50%{text-shadow:0 0 18px #f4c96b,0 0 6px #e8a6b5}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}canvas.fx{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="gift-data" type="application/json">null</script>
+<script>
+'use strict';
+// Paste your Supabase values here. Use ONLY the publishable (or legacy anon) key, never a secret/service_role key.
+const SUPABASE_URL = 'https://knuyubosxxuetvxomaow.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_zVGc5x5jtxIbnUzqMgGYbg_0jzwpHHI';
+const BUCKET = 'gifts';
+const SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
+const app = document.getElementById('app');
+const saved = JSON.parse(document.getElementById('gift-data').textContent);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'className') el.className = v;
+    else if (k in el && k !== 'list' && !k.includes('-')) el[k] = v;
+    else el.setAttribute(k, v);
+  }
+  el.append(...kids.flat().filter(x => x !== null && x !== false && x !== undefined));
+  return el;
+}
+const firstChar = t => [...new Intl.Segmenter().segment((t || '').trim())][0]?.segment || '';
+
+let toastTimer = 0;
+function toast(msg) {
+  document.querySelector('.toast')?.remove();
+  clearTimeout(toastTimer);
+  const el = h('div', {className: 'toast', role: 'status', 'aria-live': 'polite'}, msg);
+  document.body.append(el);
+  toastTimer = setTimeout(() => el.remove(), 3200);
+}
+
+/* ---------- confetti and fireworks (behind main content) ---------- */
+const canvas = h('canvas', {className: 'fx', 'aria-hidden': 'true'});
+document.body.append(canvas);
+const ctx = canvas.getContext('2d');
+let bits = [], running = false;
+function burst(x = .5, y = .35, n = 120) {
+  if (still) return;
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 7, s = Math.random() * 7 + 1;
+    bits.push({x: x * canvas.width, y: y * canvas.height, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2,
+      life: 70 + Math.random() * 50, c: ['#f4c96b', '#e8a6b5', '#ffe8b0', '#b9b6d7'][i % 4]});
+  }
+  if (!running) { running = true; requestAnimationFrame(tick); }
+}
+function tick() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  bits = bits.filter(b => b.life-- > 0);
+  for (const b of bits) { b.x += b.vx; b.y += b.vy; b.vy += .09; b.vx *= .98; ctx.fillStyle = b.c; ctx.fillRect(b.x, b.y, 5, 8); }
+  if (bits.length) requestAnimationFrame(tick); else running = false;
+}
+
+/* ---------- music player (fixed listener cleanup) ---------- */
+function makePlayer(music) {
+  if (!music) return null;
+  const a = new Audio(music.src);
+  const start = music.start || 0, end = music.end || 0;
+  let wanted = false;
+  const button = h('button', {type: 'button', onclick: () => (a.paused ? play() : pause())}, '♪ Play');
+  const show = () => button.textContent = a.paused ? (wanted ? '♪ Tap to resume' : '♪ Play') : '❚❚ Pause';
+  function play() { wanted = true; if (a.currentTime < start || (end && a.currentTime >= end)) a.currentTime = start; a.play().then(show, e => { show(); if (e.name !== 'AbortError') toast('Music did not start. Tap ♪ Play.'); }); }
+  a.addEventListener('error', () => toast('This song could not be loaded or played on this device.'));
+  function pause() { wanted = false; a.pause(); show(); }
+  const restart = () => { a.currentTime = start; if (wanted) a.play().then(show, show); };
+  a.addEventListener('loadedmetadata', () => { a.currentTime = start; });
+  a.addEventListener('timeupdate', () => { if (end && a.currentTime >= end) restart(); });
+  a.addEventListener('ended', restart);
+  a.addEventListener('play', show);
+  a.addEventListener('pause', show);
+  const resume = () => { if (wanted && a.paused && !document.hidden) a.play().then(show, show); };
+  const onPointerUp = e => { if (e.target !== button) resume(); };
+  document.addEventListener('visibilitychange', resume);
+  document.addEventListener('pointerup', onPointerUp);
+  return {
+    button,
+    play,
+    audio: a,
+    stop() {
+      pause();
+      document.removeEventListener('visibilitychange', resume);
+      document.removeEventListener('pointerup', onPointerUp);
+    }
+  };
+}
+
+/* ---------- PNG Feedback Card renderer ---------- */
+async function renderFeedbackCard({to, from, year, rating, message}) {
+  try {
+    await Promise.all([
+      document.fonts.load('700 48px Fraunces'),
+      document.fonts.load('600 40px Caveat'),
+      document.fonts.load('600 26px "Plus Jakarta Sans"')
+    ]);
+  } catch {}
+  const W = 1080, H = 1350;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+
+  // Background gradient
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#101329');
+  bg.addColorStop(0.55, '#1b1f44');
+  bg.addColorStop(1, '#542b58');
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+
+  // Ornamental double gold border
+  g.strokeStyle = 'rgba(244,201,107,0.75)';
+  g.lineWidth = 4;
+  g.strokeRect(48, 48, W - 96, H - 96);
+  g.strokeStyle = 'rgba(244,201,107,0.32)';
+  g.lineWidth = 2;
+  g.strokeRect(66, 66, W - 132, H - 132);
+
+  // Stars decoration
+  for (let i = 0; i < 36; i++) {
+    const sx = (i * 197 + 90) % (W - 180) + 90;
+    const sy = (i * 313 + 110) % (H - 220) + 110;
+    const sr = (i % 3) + 1.5;
+    g.fillStyle = i % 2 === 0 ? 'rgba(255,232,176,0.45)' : 'rgba(232,166,181,0.35)';
+    g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI * 2); g.fill();
+  }
+
+  // Heading
+  g.textAlign = 'center';
+  g.fillStyle = '#e8a6b5';
+  g.font = '600 44px Caveat, cursive';
+  g.fillText('a New Year thank you note', W / 2, 195);
+
+  g.fillStyle = '#ffe8b0';
+  g.font = '700 66px Fraunces, Georgia, serif';
+  g.fillText('Happy New Year ' + year, W / 2, 280);
+
+  // Star rating
+  const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+  g.fillStyle = '#f4c96b';
+  g.font = '700 64px sans-serif';
+  g.fillText(stars, W / 2, 385);
+
+  // Message panel
+  g.fillStyle = 'rgba(255,249,239,0.08)';
+  g.strokeStyle = 'rgba(244,201,107,0.45)';
+  g.lineWidth = 2;
+  const px = 110, py = 445, pw = W - 220, ph = 520;
+  g.beginPath();
+  g.roundRect(px, py, pw, ph, 28);
+  g.fill(); g.stroke();
+
+  // Wrap message text
+  g.fillStyle = '#fff9ef';
+  g.font = '500 38px Fraunces, Georgia, serif';
+  const words = message.trim().split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (g.measureText(test).width > pw - 100) {
+      if (line) lines.push(line);
+      line = w;
+    } else line = test;
+  }
+  if (line) lines.push(line);
+  const shown = lines.slice(0, 9);
+  const lh = 52;
+  const startY = py + ph / 2 - ((shown.length - 1) * lh) / 2 + 12;
+  shown.forEach((l, idx) => g.fillText(l, W / 2, startY + idx * lh));
+
+  // Metadata
+  g.fillStyle = '#e8a6b5';
+  g.font = '600 50px Caveat, cursive';
+  g.fillText('from ' + to, W / 2, 1080);
+
+  g.fillStyle = '#ffe8b0';
+  g.font = '600 28px "Plus Jakarta Sans", sans-serif';
+  g.fillText('for ' + from, W / 2, 1135);
+
+  g.fillStyle = 'rgba(185,182,215,0.7)';
+  g.font = '600 22px "Plus Jakarta Sans", sans-serif';
+  g.fillText('YearGifts • ' + new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}), W / 2, 1235);
+
+  return new Promise(resolve => c.toBlob(blob => resolve({blob, dataUrl: c.toDataURL('image/png')}), 'image/png'));
+}
+
+/* ---------- audio: sound effects layer (the song stays on its own <audio> element) ---------- */
+// To replace an effect with a recording, add its URL or data: URI here, e.g. {pop: 'pop.mp3'}.
+const SFX_FILES = {};
+const Sfx = (() => {
+  let ac = null, bus, noise, voices = 0, gesture = -1e4, on = true, vol = .8;
+  const files = {};
+  try { const p = JSON.parse(localStorage.getItem('yeargifts-sfx')); if (p) { on = p.on; vol = p.vol; } } catch {}
+  const save = () => { try { localStorage.setItem('yeargifts-sfx', JSON.stringify({on, vol})); } catch {} };
+
+  const env = (c, out, t, peak, dur, attack = .005) => {
+    const g = c.createGain();
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + attack);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur); g.connect(out); return g;
+  };
+  const tone = (c, out, t, type, f1, f2, peak, dur, attack) => {
+    const o = c.createOscillator(); o.type = type;
+    o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    o.connect(env(c, out, t, peak, dur, attack)); o.start(t); o.stop(t + dur + .02); return o;
+  };
+  const hiss = (c, out, t, type, f1, f2, peak, dur, attack) => {
+    if (noise?.sampleRate !== c.sampleRate) {
+      noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
+      const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const s = c.createBufferSource(), f = c.createBiquadFilter(); s.buffer = noise; f.type = type;
+    f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    s.connect(f); f.connect(env(c, out, t, peak, dur, attack)); s.start(t, Math.random() * .5); s.stop(t + dur + .02); return s;
+  };
+  const r = (a, b) => a + Math.random() * (b - a);
+  // Each recipe returns the node that ends last, so the voice can be cleaned up.
+  const synth = {
+    tick: (c, o, t) => tone(c, o, t, 'sine', 1100, 800, .45, .09),
+    click: (c, o, t) => tone(c, o, t, 'triangle', 900, 450, .25, .06),
+    midnight: (c, o, t) => { hiss(c, o, t, 'bandpass', 300, 5000, .25, .9, .6); return [523, 659, 784, 1047].map((f, i) => tone(c, o, t + i * .11, 'triangle', f, f, .28, 1.5, .02)).pop(); },
+    launch: (c, o, t) => { hiss(c, o, t, 'highpass', 2000, 5000, .08, .8, .2); return tone(c, o, t, 'sine', r(350, 500), r(1300, 1700), .16, .8, .25); },
+    boom: (c, o, t) => {
+      tone(c, o, t, 'sine', r(100, 140), 35, .7, .5);
+      for (let i = 0; i < 12; i++) hiss(c, o, t + r(.15, .9), 'highpass', 3000, 3000, r(.05, .16), .04);
+      return hiss(c, o, t, 'lowpass', r(2200, 3400), 150, .5, 1.2);
+    },
+    chime: (c, o, t, f = 660) => { tone(c, o, t, 'triangle', f * 2, f * 2, .12, .8, .015); return tone(c, o, t, 'sine', f, f, .5, 1.6, .02); },
+    slide: (c, o, t) => hiss(c, o, t, 'bandpass', 900, 3200, .4, .3, .12),
+    pop: (c, o, t) => { tone(c, o, t, 'sine', 420, 90, .5, .09, .002); return hiss(c, o, t, 'highpass', 900, 500, .6, .12, .001); },
+    paper: (c, o, t) => [0, .07, .16, .22, .34, .45, .6].map(d => hiss(c, o, t + d, 'bandpass', r(1500, 4500), r(900, 2500), r(.2, .45), r(.08, .2), .02)).pop()
+  };
+
+  function unlock() {
+    gesture = performance.now();
+    try {
+      if (!ac) {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        bus = ac.createGain(); bus.gain.value = vol;
+        const limit = ac.createDynamicsCompressor(); // keeps overlapping effects from clipping
+        bus.connect(limit); limit.connect(ac.destination);
+        for (const [name, url] of Object.entries(SFX_FILES)) fetch(url).then(x => x.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(b => files[name] = b).catch(() => {});
+      }
+      if (ac.state !== 'running') ac.resume().catch(() => {});
+    } catch {}
+  }
+  function play(name, arg) {
+    if (!api.active || !on || !ac || document.hidden || voices >= 14) return;
+    if (ac.state !== 'running' && performance.now() - gesture > 500) return; // never queue sounds for later
+    try {
+      const out = ac.createGain(); out.connect(bus);
+      let last;
+      if (files[name]) { last = ac.createBufferSource(); last.buffer = files[name]; last.connect(out); last.start(); }
+      else last = synth[name](ac, out, ac.currentTime + .005, arg);
+      voices++;
+      last.onended = () => { voices--; setTimeout(() => out.disconnect(), 1000); };
+    } catch {}
+  }
+  const api = {active: false, synth, unlock, play,
+    get on() { return on; }, set on(v) { on = v; if (ac) bus.gain.value = v ? vol : 0; save(); },
+    get vol() { return vol; }, set vol(v) { vol = v; if (ac && on) bus.gain.value = v; save(); }};
+  return api;
+})();
+for (const type of ['pointerdown', 'pointerup', 'keydown']) document.addEventListener(type, () => { if (Sfx.active) Sfx.unlock(); }, true);
+document.addEventListener('click', e => {
+  if (!Sfx.active) return;
+  Sfx.unlock();
+  const b = e.target.closest?.('button,a.btn');
+  if (b && !b.matches('.photo-tap,.envelope,.balloons button')) Sfx.play('click'); // these have their own sound
+}, true);
+
+function soundPanel(player) {
+  const song = player?.audio;
+  const slider = (label, value, set) => {
+    const i = h('input', {type: 'range', min: 0, max: 100, value: Math.round(value * 100), 'aria-label': label + ' volume', oninput: () => set(i.value / 100)});
+    return i;
+  };
+  const musicBtn = h('button', {type: 'button', onclick: () => {
+    if (song.paused) { song.muted = false; player.play(); } else song.muted = !song.muted;
+  }});
+  const fxBtn = h('button', {type: 'button', onclick: () => { Sfx.on = !Sfx.on; show(); }});
+  const show = () => {
+    const playing = song && !song.paused && !song.muted;
+    musicBtn.textContent = !song ? 'No song' : playing ? '🎵 Music on' : '🔇 Music off';
+    musicBtn.disabled = !song;
+    musicBtn.setAttribute('aria-pressed', String(!!playing));
+    fxBtn.textContent = Sfx.on ? '🔔 Effects on' : '🔕 Effects off';
+    fxBtn.setAttribute('aria-pressed', String(Sfx.on));
+  };
+  ['play', 'pause', 'volumechange'].forEach(t => song?.addEventListener(t, show));
+  // iPhone ignores volume set by a web page, so show a hint there in place of a dead slider.
+  let fixed = false;
+  if (song) { song.volume = .4; fixed = Math.abs(song.volume - .4) > .01; }
+  const panel = h('div', {className: 'sound-panel', hidden: true},
+    musicBtn, !song ? null : fixed ? h('p', {className: 'note'}, 'Use your phone’s volume buttons for the song.') : slider('Music', .4, v => song.volume = v),
+    fxBtn, slider('Sound effects', Sfx.vol, v => Sfx.vol = v));
+  const toggle = h('button', {type: 'button', className: 'sound-toggle', 'aria-label': 'Sound settings', 'aria-expanded': 'false', onclick: () => open(panel.hidden)}, '🎚️');
+  const open = v => { panel.hidden = !v; toggle.setAttribute('aria-expanded', String(v)); };
+  const root = h('div', {className: 'sound'}, toggle, panel);
+  const away = e => { if (e.key === 'Escape' || (e.type === 'pointerdown' && !root.contains(e.target))) open(false); };
+  document.addEventListener('pointerdown', away);
+  document.addEventListener('keydown', away);
+  show();
+  document.body.append(root);
+  return () => { root.remove(); document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', away); };
+}
+
+/* ---------- midnight celebration: flowers, hearts, fireworks ---------- */
+// Flower positions as fractions of the garden width: centre x, centre height above the bottom, head size, bloom delay.
+const FLOWERS = [
+  [.43,.63,.13,.5], [.69,.62,.14,.8], [.18,.58,.14,.3], [.31,.54,.15,1.0], [.56,.55,.15,1.2],
+  [.065,.47,.15,.6], [.91,.50,.16,.9], [.255,.45,.29,1.5], [.79,.41,.28,1.8]
+];
+function flowerSVG(id) {
+  const ring = (count, turn, d, fill, stroke, vein) => Array.from({length: count}, (_, i) =>
+    `<g transform="rotate(${360 / count * i + turn} 120 122)"><path d="${d}" fill="url(#${fill}${id})" stroke="${stroke}" stroke-opacity=".4"/><path d="${vein}" fill="none" stroke="#ffe0e9" stroke-opacity=".28"/></g>`).join('');
+  const grad = (name, stops) => `<radialGradient id="${name}${id}" cx="48%" cy="24%" r="84%">${stops.map((c, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${c}"/>`).join('')}</radialGradient>`;
+  const seeds = Array.from({length: 34}, (_, i) => {
+    const a = i * 2.399963, r = 4 + (i % 5) * 3.5;
+    return `<circle cx="${(120 + Math.cos(a) * r).toFixed(1)}" cy="${(122 + Math.sin(a) * r).toFixed(1)}" r="${i % 3 ? .9 : 1.6}" fill="${i % 2 ? '#8b4a27' : '#fff0bd'}"/>`;
+  }).join('');
+  return `<svg viewBox="0 0 240 440" aria-hidden="true"><defs>
+${grad('o', ['#ffd3df', '#f7799b', '#de3f6c', '#94193f'])}${grad('m', ['#ffdde6', '#ff9db5', '#e54a76', '#96204a'])}${grad('n', ['#ffe8ee', '#fb91ac', '#cc2c5c'])}${grad('c', ['#fff1c9', '#f7c36c', '#c4762f', '#6d321d'])}
+<linearGradient id="l${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f9a55"/><stop offset="1" stop-color="#153b25"/></linearGradient></defs>
+<path class="stem" d="M120 440 C116 350 128 240 120 126" stroke="#3f6b39" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g class="leaf"><path d="M119 340 C85 330 52 308 36 276 C72 278 108 300 121 332Z" fill="url(#l${id})"/><path d="M117 334 Q85 310 46 282" fill="none" stroke="#b3d18a" stroke-opacity=".55" stroke-width="1.4"/></g>
+<g class="leaf right"><path d="M121 310 C150 292 184 284 212 258 C204 296 172 322 122 320Z" fill="url(#l${id})"/><path d="M124 314 Q165 294 202 266" fill="none" stroke="#b3d18a" stroke-opacity=".55" stroke-width="1.4"/></g>
+<g class="head"><g class="petals">
+${ring(11, 0, 'M120 126 C105 111 91 83 96 57 C100 36 112 23 120 17 C132 31 143 48 144 69 C145 94 133 115 120 126Z', 'o', '#9e1740', 'M120 119 C117 91 116 57 120 31')}
+${ring(9, 19, 'M120 127 C105 111 101 88 106 70 C110 54 117 43 120 39 C132 52 138 70 136 88 C134 106 126 119 120 127Z', 'm', '#c21a4b', 'M120 118 Q117 84 120 49')}
+${ring(7, 11, 'M120 126 C109 111 109 94 113 82 C116 72 120 65 120 65 C131 79 134 97 128 112 C126 119 123 123 120 126Z', 'n', '#d82a58', 'M120 118 L120 78')}
+</g><circle cx="120" cy="122" r="25" fill="url(#c${id})" stroke="#7a3b29"/>${seeds}</g></svg>`;
+}
+
+function startCelebration() {
+  const fwCanvas = h('canvas', {className: 'fireworks'}), heartCanvas = h('canvas', {className: 'hearts'});
+  const garden = h('div', {className: 'garden'});
+  const root = h('div', {className: 'celebrate', 'aria-hidden': 'true'}, fwCanvas, garden, heartCanvas);
+  const flowers = FLOWERS.map(([,,, delay], i) => {
+    const react = h('div', {className: 'react'});
+    react.innerHTML = flowerSVG(i);
+    const el = h('div', {className: 'flower'}, react);
+    el.style.cssText = `--delay:${delay}s;--grow:${2.4 + (i % 3) * .2}s;--sway:${5.3 + (i % 4) * .3}s`;
+    garden.append(el);
+    return el;
+  });
+  document.body.append(root);
+
+  const fw = fwCanvas.getContext('2d'), hc = heartCanvas.getContext('2d');
+  const COLORS = ['#ffd36a', '#ff4f86', '#ff2448', '#ffb347'], HEARTS = ['#ff2e63', '#ff5c8a', '#ff8fab', '#ff1744'];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  let W = 0, H = 0, raf = 0, last = 0, clock = 0, nextShot = 3.2, shots = 0;
+  let floating = [], taps = [], rockets = [], sparks = [];
+  const mote = anywhere => ({x: rand(0, W), y: anywhere ? rand(0, H) : H + 20, heart: Math.random() < .3,
+    size: rand(1, 3), vy: rand(.2, .7), phase: rand(0, 6), color: pick(HEARTS), alpha: rand(.35, .85)});
+
+  function layout() {
+    W = innerWidth; H = innerHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    for (const [c, x] of [[fwCanvas, fw], [heartCanvas, hc]]) { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    // Garden size follows the screen so flowers never climb into the greeting.
+    const size = Math.min(W, H * (H < 520 ? .34 : .5), 560), spread = Math.min(W, size * 1.7);
+    FLOWERS.forEach(([x, y, d], i) => {
+      const width = d * size * 240 / 210, unit = width / 240;
+      Object.assign(flowers[i].style, {width: width + 'px', height: 440 * unit + 'px',
+        left: (W - spread) / 2 + x * spread - width / 2 + 'px', bottom: y * size - 318 * unit + 'px'});
+    });
+    if (!floating.length) floating = Array.from({length: 40}, () => mote(true));
+  }
+
+  function heart(x, y, s, color, alpha) {
+    hc.globalAlpha = alpha; hc.fillStyle = color; hc.beginPath();
+    hc.moveTo(x, y - .3 * s);
+    hc.bezierCurveTo(x + .5 * s, y - s, x + 1.2 * s, y - .2 * s, x, y + .9 * s);
+    hc.bezierCurveTo(x - 1.2 * s, y - .2 * s, x - .5 * s, y - s, x, y - .3 * s);
+    hc.fill();
+  }
+
+  function launch() {
+    const spots = [[.17, .12], [.82, .1], [.14, .42], [.8, .46], [.5, .07], [.68, .3]];
+    const [sx, sy] = spots[shots++ % spots.length];
+    const tx = (sx + rand(-.05, .05)) * W, ty = (sy + rand(-.03, .03)) * H;
+    Sfx.play('launch');
+    rockets.push({x0: tx + rand(-60, 60), y0: H * .78, x: 0, y: H * .78, tx, ty, t: 0, color: pick(COLORS)});
+  }
+
+  function explode(r) {
+    Sfx.play('boom');
+    const n = W < 600 ? 150 : 200, reach = Math.min(W, H) * rand(.0065, .0095);
+    for (let i = 0; i < n && sparks.length < 1100; i++) {
+      const a = i / n * Math.PI * 2 + rand(-.05, .05), v = reach * (i % 3 ? rand(.75, 1) : rand(.25, .7));
+      sparks.push({x: r.tx, y: r.ty, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, fade: rand(.008, .014),
+        color: i % 4 ? r.color : '#ffe9b0'});
+    }
+  }
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = last ? Math.min((now - last) / 16.67, 2.5) : 1;
+    last = now; clock += dt / 60;
+
+    hc.clearRect(0, 0, W, H);
+    floating.forEach((p, i) => {
+      p.phase += .02 * dt; p.y -= p.vy * dt; p.x += Math.sin(p.phase) * .25 * dt;
+      if (p.y < -20) floating[i] = mote(false);
+      if (p.heart) heart(p.x, p.y, p.size * 2, p.color, p.alpha);
+      else { hc.globalAlpha = p.alpha; hc.fillStyle = p.color; hc.beginPath(); hc.arc(p.x, p.y, p.size, 0, 7); hc.fill(); }
+    });
+    taps = taps.filter(p => (p.life -= .022 * dt) > 0);
+    for (const p of taps) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += .04 * dt; if (p.dot) { hc.globalAlpha = p.life; hc.fillStyle = p.color; hc.beginPath(); hc.arc(p.x, p.y, 2.2, 0, 7); hc.fill(); } else heart(p.x, p.y, 5, p.color, p.life); }
+
+    // 10 seconds of fireworks, then 5 seconds of quiet garden, repeating.
+    if (clock >= nextShot) {
+      if ((clock - 3.2) % 15 < 10) launch();
+      nextShot = clock + rand(.45, .85);
+    }
+    fw.clearRect(0, 0, W, H); // redraw every frame, so no ghost trails build up
+    fw.globalCompositeOperation = 'lighter'; fw.lineCap = 'round';
+    const line = (x1, y1, x2, y2, color, alpha, width) => {
+      fw.globalAlpha = alpha; fw.strokeStyle = color; fw.lineWidth = width;
+      fw.beginPath(); fw.moveTo(x1, y1); fw.lineTo(x2, y2); fw.stroke();
+    };
+    rockets = rockets.filter(r => {
+      r.t = Math.min(1, r.t + .02 * dt);
+      const e = 1 - (1 - r.t) ** 2;
+      r.x = r.x0 + (r.tx - r.x0) * e; r.y = r.y0 + (r.ty - r.y0) * e;
+      (r.tail ||= []).push([r.x, r.y]);
+      if (r.tail.length > 9) r.tail.shift();
+      line(...r.tail[0], r.x, r.y, '#ffd98a', .9, 2.2);
+      if (r.t < 1) return true;
+      explode(r); return false;
+    });
+    sparks = sparks.filter(s => (s.life -= s.fade * dt) > 0);
+    for (const s of sparks) {
+      s.vx *= .975 ** dt; s.vy = s.vy * .975 ** dt + .035 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      line(s.x - s.vx * 18, s.y - s.vy * 18, s.x, s.y, s.color, s.life * .35, 1.2);
+      line(s.x - s.vx * 7, s.y - s.vy * 7, s.x, s.y, s.color, Math.min(1, s.life * 1.3), 2.1);
+      if (s.life < .5 && Math.random() < .03) line(s.x, s.y, s.x + .1, s.y, '#fff3d0', 1, 3);
+    }
+  }
+
+  // Tapping a flower makes it sway and release hearts (silent in Phase 1).
+  const onTap = e => {
+    if (e.target.closest?.('button,a,input,textarea,.sound')) return;
+    const inside = (el, pad = 0) => { const b = el.getBoundingClientRect(); return e.clientX >= b.left - pad && e.clientX <= b.right + pad && e.clientY >= b.top - pad && e.clientY <= b.bottom + pad; };
+    for (let i = flowers.length - 1; i >= 0; i--) {
+      const f = flowers[i];
+      if (!inside(f.querySelector('.petals'), 4) && !inside(f.querySelector('.stem'), 8) && ![...f.querySelectorAll('.leaf')].some(l => inside(l))) continue;
+      Sfx.play('chime', [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1568][i]);
+      f.firstChild.animate([{transform: 'rotate(0)'}, {transform: 'rotate(4deg)'}, {transform: 'rotate(-2deg)'}, {transform: 'rotate(0)'}], 1000);
+      if (!still) for (let k = 0; k < 14; k++) taps.push({x: e.clientX, y: e.clientY, vx: rand(-1.8, 1.8), vy: rand(-3.6, -1), life: 1, dot: k > 5, color: k > 9 ? '#ffd36a' : pick(HEARTS)});
+      break;
+    }
+  };
+  const onResize = () => { layout(); if (still) drawStill(); };
+  const drawStill = () => floating.forEach(p => heart(p.x, p.y, p.size * 2, p.color, p.alpha));
+  addEventListener('resize', onResize);
+  document.addEventListener('pointerdown', onTap);
+  layout();
+  if (still) drawStill(); else raf = requestAnimationFrame(frame);
+
+  return () => {
+    cancelAnimationFrame(raf);
+    removeEventListener('resize', onResize);
+    document.removeEventListener('pointerdown', onTap);
+    root.remove();
+  };
+}
+
+/* ---------- the gift player ---------- */
+function playGift(g, exit) {
+  const player = makePlayer(g.music);
+  const stage = h('div', {className: 'center'});
+  let at = 0, timer = 0, countdownActive = false, opened = 0, reply = '', rating = 5, stopCelebration = null;
+
+  const confirmLeaveCountdown = (action) => {
+    if (at === 1 && countdownActive) {
+      if (!confirm('Countdown chal raha hai. Kya aap sach mein ise chhodna chahte hain?')) return;
+    }
+    action();
+  };
+
+  const back = h('button', {type: 'button', onclick: () => confirmLeaveCountdown(() => go(at - 1))}, '‹ Back');
+  const full = document.documentElement.requestFullscreen && h('button', {
+    type: 'button',
+    onclick: () => {
+      const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(() => toast('Is browser mein Full screen support nahi hai.'));
+    }
+  }, '⛶ Full screen');
+
+  const closeBtn = exit && h('button', {
+    type: 'button',
+    className: 'danger-ghost',
+    onclick: () => confirmLeaveCountdown(() => {
+      clearTimeout(timer);
+      countdownActive = false;
+      player?.stop();
+      Sfx.active = false;
+      removeSound();
+      stopCelebration?.();
+      bar.remove();
+      exit();
+    })
+  }, 'Close preview');
+
+  // Separated groups so accidental tap next to Full screen is avoided
+  const bar = h('div', {className: 'bar'},
+    h('div', {className: 'group'}, back, player?.button),
+    h('div', {className: 'group'}, full, closeBtn)
+  );
+  document.body.append(bar);
+  app.replaceChildren(stage);
+  Sfx.active = true;
+  const removeSound = soundPanel(player);
+
+  const next = label => h('button', {type: 'button', onclick: () => go(at + 1)}, label);
+  const title = (small, big) => [h('p', {className: 'script'}, small), h('h1', {tabIndex: -1}, big)];
+
+  const scenes = [
+    () => [
+      h('div', {className: 'crescent', 'aria-hidden': 'true'}),
+      h('p', {className: 'script'}, 'a new year surprise'),
+      h('div', {className: 'rule', 'aria-hidden': 'true'}, '✦'),
+      h('div', {className: 'giftbox', 'aria-hidden': 'true'}),
+      h('h1', {tabIndex: -1}, h('small', {}, 'For '), g.to),
+      h('div', {className: 'rule', 'aria-hidden': 'true'}, '◇'),
+      h('p', {className: 'from'}, 'from ' + g.from),
+      h('p', {}, g.line),
+      h('button', {type: 'button', onclick: () => { player?.play(); go(1); }}, player ? '♫ Open with music' : 'Open your gift'),
+      player && h('button', {type: 'button', className: 'ghost', onclick: () => go(1)}, 'Open silently')
+    ],
+    () => {
+      let n = 10;
+      const num = h('div', {className: 'num', role: 'timer'}, h('span', {}, '10'));
+      const statusNote = h('p', {className: 'note'});
+      countdownActive = !still;
+      const step = () => {
+        if (--n <= 0) { countdownActive = false; return go(2); }
+        num.replaceChildren(h('span', {}, String(n)));
+        Sfx.play('tick');
+        timer = setTimeout(step, 1000);
+      };
+      if (!still) {
+        Sfx.play('tick');
+        timer = setTimeout(step, 1000);
+      } else {
+        statusNote.textContent = 'Reduce Motion on hai, isliye auto-countdown ruka hai. Neeche se aage badhein.';
+      }
+      return [...title('hold on tight', g.year + ' is on its way'), num, statusNote, next('Skip countdown')];
+    },
+    () => {
+      return [
+        h('p', {className: 'script'}, 'midnight!'),
+        h('h1', {className: 'big', tabIndex: -1}, h('span', {}, 'Happy New Year '), h('span', {}, g.year + ', ' + g.to + '!')),
+        h('p', {}, g.line),
+        next(g.photos.length ? 'See our year' : 'See your wishes')
+      ];
+    },
+    () => {
+      // One slideshow state: photo tap, swipe, arrow buttons and arrow keys all call show().
+      let i = 0, start = null, swipedAt = 0, tappedAt = -1000;
+      const total = g.photos.length;
+      const photo = h('button', {type: 'button', className: 'photo-tap'});
+      const caption = h('figcaption', {});
+      const counter = h('span', {'aria-live': 'polite'});
+      const prev = h('button', {type: 'button', className: 'ghost', 'aria-label': 'Previous photo', onclick: () => show(i - 1)}, '‹');
+      const nxt = h('button', {type: 'button', className: 'ghost', 'aria-label': 'Next photo', onclick: () => show(i + 1)}, '›');
+      const figure = h('figure', {className: 'polaroid'}, photo, caption);
+      const move = (el, frames, ms) => { if (!still) el.animate(frames, {duration: ms, easing: 'cubic-bezier(.22,1,.36,1)'}); };
+
+      const show = (n, first) => {
+        if (n < 0 || n >= total) { // first or last photo: a small nudge, no wrap-around
+          move(figure, [{translate: '0'}, {translate: n < 0 ? '10px' : '-10px'}, {translate: '0'}], 300);
+          return;
+        }
+        const dir = n > i ? 1 : -1;
+        i = n;
+        if (!first) Sfx.play('slide');
+        const {src, cap} = g.photos[i];
+        const img = h('img', {alt: cap || 'Photo ' + (i + 1), draggable: false, decoding: 'async'});
+        img.onload = () => {
+          img.style.opacity = '';
+          if (!first) move(img, [{opacity: 0, transform: 'translateX(' + dir * 45 + 'px) scale(.97)'}, {opacity: 1, transform: 'none'}], 450);
+        };
+        img.onerror = () => img.replaceWith(h('span', {className: 'photo-missing'}, 'This photo could not be loaded.'));
+        img.style.opacity = '0'; // the 4:5 frame keeps its size while the photo loads
+        img.src = src;
+        photo.replaceChildren(img);
+        caption.textContent = cap || '';
+        counter.textContent = (i + 1) + ' / ' + total;
+        const last = i === total - 1;
+        photo.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + total + (cap ? ': ' + cap : '') + (last ? '. Last photo' : '. Show next photo'));
+        photo.setAttribute('aria-disabled', String(last));
+        const hadFocus = document.activeElement;
+        prev.disabled = i === 0;
+        nxt.disabled = last;
+        if ((hadFocus === prev && prev.disabled) || (hadFocus === nxt && nxt.disabled)) photo.focus({preventScroll: true});
+        if (!first) move(figure, [{rotate: dir * 2.5 + 'deg'}, {rotate: '0deg'}], 450);
+        if (!last) new Image().src = g.photos[i + 1].src; // preload the next one
+      };
+
+      photo.addEventListener('click', e => {
+        // Ignore the click that can follow a swipe, and accidental double taps.
+        if (e.timeStamp - swipedAt < 400 || e.timeStamp - tappedAt < 300) return;
+        tappedAt = e.timeStamp;
+        show(i + 1);
+      });
+      photo.addEventListener('keydown', e => {
+        if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); // holding a key advances once
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+      });
+      photo.addEventListener('pointerdown', e => { start = e.isPrimary ? {x: e.clientX, y: e.clientY} : null; });
+      photo.addEventListener('pointercancel', () => { start = null; });
+      photo.addEventListener('pointerup', e => {
+        if (!start) return;
+        const dx = e.clientX - start.x, dy = e.clientY - start.y;
+        start = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        swipedAt = e.timeStamp;
+        show(dx < 0 ? i + 1 : i - 1);
+      });
+
+      const frame = h('div', {className: 'center'}, figure, h('div', {className: 'row'}, prev, counter, nxt));
+      show(0, true);
+      burst(.12, .2, 50); burst(.88, .3, 50);
+      return [
+        h('p', {className: 'script'}, 'midnight!'),
+        h('h1', {tabIndex: -1}, 'Happy New Year ', h('small', {}, g.year + ', ' + g.to + '!')),
+        h('div', {className: 'rule', 'aria-hidden': 'true'}, '✦'),
+        frame, next('See your wishes')
+      ];
+    },
+    () => {
+      opened = 0;
+      const done = h('div', {hidden: true}, next('Read your letter'));
+      const grid = h('div', {className: 'balloons'}, g.wishes.map((w, i) => {
+        const b = h('button', {type: 'button', onclick: () => {
+          const r = b.getBoundingClientRect();
+          burst((r.left + r.width / 2) / innerWidth, (r.top + 50) / innerHeight, 45);
+          Sfx.play('pop');
+          b.replaceWith(h('div', {className: 'wish', role: 'status'}, w));
+          if (++opened === g.wishes.length) done.hidden = false;
+        }}, h('span', {className: 'balloon', style: 'animation-delay:-' + i * .7 + 's'}), 'Pop wish ' + (i + 1));
+        return b;
+      }));
+      return [...title('pop them one by one', 'Wishes for your ' + g.year), grid, done];
+    },
+    () => {
+      const holder = h('div', {className: 'center'});
+      const open = () => {
+        if (!holder.querySelector('.envelope')) return;
+        Sfx.play('paper');
+        const cap = g.initial || firstChar(g.letter);
+        const text = g.letter.trim();
+        const rest = g.initial ? text : text.slice(cap.length);
+        holder.replaceChildren(
+          h('article', {className: 'letter'},
+            h('span', {className: 'cap'}, cap),
+            rest,
+            h('span', {className: 'sign'}, g.sign || g.from)
+          ),
+          next('Send your reply')
+        );
+      };
+      holder.append(
+        h('button', {type: 'button', className: 'envelope', 'aria-label': 'Open the letter', onclick: open}, h('b', {}, firstChar(g.to) || '✦')),
+        h('p', {}, 'Tap the seal')
+      );
+      return [...title('sealed for you', 'The first letter of ' + g.year), holder];
+    },
+    () => {
+      burst(.3, .25); timer = setTimeout(() => burst(.7, .2), 600);
+      const starRow = h('div', {className: 'stars', role: 'radiogroup', 'aria-label': 'Star rating'});
+      const drawStars = () => starRow.replaceChildren(...[1,2,3,4,5].map(n =>
+        h('button', {
+          type: 'button',
+          className: n <= rating ? 'active' : '',
+          'aria-label': n + ' star',
+          onclick: () => { rating = n; drawStars(); }
+        }, '★')
+      ));
+      drawStars();
+
+      const box = h('textarea', {rows: 4, maxLength: 600, id: 'reply', placeholder: 'Write a short New Year message back...', value: reply, oninput: () => { reply = box.value; status.textContent = ''; }});
+      const status = h('p', {className: 'note', role: 'status'});
+      const cardOut = h('div', {className: 'center', hidden: true});
+      const message = () => box.value.trim()
+        ? 'New Year reply from ' + g.to + ' to ' + g.from + ' (' + '★'.repeat(rating) + '):\n\n' + box.value.trim()
+        : (status.textContent = 'Pehle apna reply likhein.', '');
+
+      const makeCard = async () => {
+        if (!box.value.trim()) { status.textContent = 'Feedback card banane se pehle message likhein.'; return; }
+        status.textContent = 'Feedback card ban raha hai...';
+        const {blob, dataUrl} = await renderFeedbackCard({to: g.to, from: g.from, year: g.year, rating, message: box.value.trim()});
+        const file = new File([blob], 'YearGifts-Feedback-Card.png', {type: 'image/png'});
+        const dlBtn = h('a', {className: 'btn', href: dataUrl, download: 'YearGifts-Feedback-Card.png'}, 'Download PNG Card');
+        const shBtn = h('button', {
+          type: 'button',
+          className: 'ghost',
+          onclick: () => {
+            if (navigator.canShare?.({files: [file]})) {
+              navigator.share({files: [file], text: 'New Year feedback card for ' + g.from}).catch(() => {});
+            } else {
+              download('YearGifts-Feedback-Card.png', blob, 'image/png');
+              toast('Direct share supported nahi hai — PNG download ho gaya.');
+            }
+          }
+        }, 'Share PNG Card');
+        cardOut.replaceChildren(
+          h('img', {className: 'preview-card', src: dataUrl, alt: 'Feedback card preview'}),
+          h('div', {className: 'row'}, dlBtn, shBtn)
+        );
+        cardOut.hidden = false;
+        status.textContent = 'Aapka PNG feedback card taiyaar hai!';
+      };
+
+      return [
+        ...title('cheers!', 'Send your wishes back'),
+        h('section', {className: 'card'},
+          h('label', {}, 'Gift kaisa laga?'),
+          starRow,
+          h('label', {htmlFor: 'reply'}, 'Your reply to ' + g.from),
+          box,
+          h('div', {className: 'row'},
+            h('button', {type: 'button', onclick: () => { const m = message(); if (m) window.open('https://wa.me/?text=' + encodeURIComponent(m), '_blank', 'noopener'); }}, 'Send on WhatsApp'),
+            h('button', {type: 'button', className: 'ghost', onclick: makeCard}, 'Create PNG Card')
+          ),
+          status,
+          cardOut
+        ),
+        h('button', {type: 'button', className: 'ghost', onclick: () => go(0)}, 'Watch again')
+      ];
+    }
+  ];
+
+  function go(n) {
+    clearTimeout(timer);
+    countdownActive = false;
+    if (n === 3 && !g.photos.length) n = n > at ? 4 : 2;
+    const from = at;
+    at = Math.max(0, Math.min(scenes.length - 1, n));
+    if (from === 1 && at === 2) Sfx.play('midnight');
+    back.hidden = at === 0;
+    stage.dataset.scene = at;
+    stopCelebration?.();
+    stopCelebration = at === 2 ? startCelebration() : null;
+    stage.replaceChildren(h('div', {className: 'center scene', style: 'width:100%'}, scenes[at]()));
+    scrollTo(0, 0);
+    stage.querySelector('h1')?.focus({preventScroll: true});
+  }
+  go(0);
+}
+
+addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; });
+
+function download(name, content, type) {
+  const blob = content instanceof Blob ? content : new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = h('a', {href: url, download: name});
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 600000);
+  return url;
+}
+
+/* ---------- the creator ---------- */
+function creator() {
+  const g = {to: '', from: '', line: '', year: String(new Date().getFullYear() + (new Date().getMonth() > 5 ? 1 : 0)), wishes: ['', '', '', ''], photos: [], letter: '', initial: '', sign: '', music: null};
+  try { Object.assign(g, JSON.parse(localStorage.getItem('yeargifts-text')) || {}); } catch {}
+  const saveMedia = () => { if (ready) idb('readwrite', st => st.put({photos: g.photos, music: g.music}, 'draft')).catch(() => {}); };
+  let ready = false;
+  const keep = () => { try { const {photos, music, ...text} = g; localStorage.setItem('yeargifts-text', JSON.stringify(text)); } catch {} };
+  const field = (label, key, max, area) => {
+    const input = h(area ? 'textarea' : 'input', {value: g[key], maxLength: max, rows: 7, oninput: () => { g[key] = input.value; keep(); }});
+    return h('label', {}, label, input);
+  };
+
+  const wishes = h('div');
+  const drawWishes = () => wishes.replaceChildren(
+    ...g.wishes.map((w, i) => {
+      const input = h('input', {value: w, maxLength: 160, oninput: () => { g.wishes[i] = input.value; keep(); }});
+      return h('div', {}, h('label', {}, 'Wish ' + (i + 1), input),
+        g.wishes.length > 1 && h('button', {type: 'button', className: 'ghost', onclick: () => { g.wishes.splice(i, 1); keep(); drawWishes(); }}, 'Remove wish ' + (i + 1)));
+    }),
+    h('div', {className: 'row'}, h('button', {type: 'button', className: 'ghost', disabled: g.wishes.length >= 8, onclick: () => { g.wishes.push(''); drawWishes(); }}, 'Add wish')));
+
+  const photos = h('div');
+  const drawPhotos = () => (saveMedia(), photos.replaceChildren(...g.photos.map((p, i) => {
+    const cap = h('input', {value: p.cap, maxLength: 80, 'aria-label': 'Caption ' + (i + 1), placeholder: 'Caption ' + (i + 1), oninput: () => { p.cap = cap.value; saveMedia(); }});
+    const swap = d => { [g.photos[i], g.photos[i + d]] = [g.photos[i + d], g.photos[i]]; drawPhotos(); };
+    return h('section', {className: 'card'}, h('img', {className: 'thumb', src: p.src, alt: 'Photo ' + (i + 1)}), cap,
+      h('div', {className: 'row'},
+        h('button', {type: 'button', className: 'ghost', disabled: i === 0, onclick: () => swap(-1)}, 'Up'),
+        h('button', {type: 'button', className: 'ghost', disabled: i === g.photos.length - 1, onclick: () => swap(1)}, 'Down'),
+        h('button', {type: 'button', className: 'ghost', onclick: () => { g.photos.splice(i, 1); drawPhotos(); }}, 'Remove')));
+  })));
+
+  const error = h('p', {role: 'alert', style: 'color:#ffc2cf;font-weight:600'});
+  async function addPhotos(input) {
+    error.textContent = '';
+    for (const file of input.files) {
+      if (g.photos.length >= 6) { error.textContent = 'Only 6 photos fit. The rest were not added.'; break; }
+      try {
+        const bmp = await createImageBitmap(file);
+        const s = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+        const c = h('canvas', {width: Math.round(bmp.width * s), height: Math.round(bmp.height * s)});
+        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+        bmp.close?.();
+        if (g.photos.length >= 6) { error.textContent = 'Only 6 photos fit. The rest were not added.'; break; }
+        g.photos.push({src: c.toDataURL('image/jpeg', .8), cap: ''});
+      } catch { error.textContent = 'Could not read ' + file.name + '. Use a JPG, PNG or WebP.'; }
+      drawPhotos();
+    }
+    drawPhotos();
+    input.value = '';
+  }
+
+  const music = h('div');
+  function drawMusic() {
+    saveMedia();
+    if (!g.music) return music.replaceChildren(h('p', {className: 'note'}, 'No song added.'));
+    const m = g.music;
+    const audio = h('audio', {controls: true, src: m.src});
+    const num = (label, key) => {
+      const i = h('input', {type: 'number', min: 0, step: 1, value: m[key] || '', oninput: () => m[key] = Number(i.value) || 0});
+      return h('div', {}, h('label', {}, label, i), h('button', {type: 'button', className: 'ghost', onclick: () => { m[key] = Math.floor(audio.currentTime); i.value = m[key]; saveMedia(); }}, 'Use current time'));
+    };
+    const range = h('div', {hidden: !m.part}, num('Start (seconds)', 'start'), num('End (seconds)', 'end'));
+    const pick = (label, part) => h('label', {}, h('input', {type: 'radio', name: 'part', checked: !!m.part === part, onchange: () => { m.part = part; range.hidden = !part; saveMedia(); }}), label);
+    music.replaceChildren(h('p', {}, m.name), audio, pick('Play the whole song', false), pick('Play only a part', true), range,
+      h('button', {type: 'button', className: 'ghost', onclick: () => { g.music = null; drawMusic(); }}, 'Remove song'));
+  }
+  function addSong(input) {
+    const file = input.files[0];
+    error.textContent = '';
+    if (!file) return;
+    input.value = '';
+    if (file.size > 12e6) return fail('That song is over 12 MB. Choose a smaller MP3.');
+    const ext = file.name.split('.').pop().toLowerCase();
+    const type = {mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg'}[ext];
+    if (!type) return fail('Use an MP3 or M4A song (WAV, AAC and OGG also accepted).');
+    const r = new FileReader();
+    r.onerror = () => fail('Could not read that song.');
+    r.onload = () => {
+      const src = 'data:' + type + r.result.slice(r.result.indexOf(';'));
+      const probe = new Audio();
+      probe.onloadedmetadata = () => { g.music = {src, type, ext, name: file.name, duration: probe.duration, part: false, start: 0, end: 0}; drawMusic(); };
+      probe.onerror = () => fail('This browser cannot play that file. Try an MP3.');
+      probe.src = src;
+    };
+    r.readAsDataURL(file);
+  }
+
+  function build() {
+    const out = {...g, to: g.to.trim(), from: g.from.trim(), line: g.line.trim(), wishes: g.wishes.map(w => w.trim()).filter(Boolean)};
+    const missing = [['their name', out.to], ['your name', out.from], ['the first line', out.line], ['at least one wish', out.wishes.length], ['the letter', out.letter.trim()]].filter(x => !x[1]).map(x => x[0]);
+    if (missing.length) return fail('Please add: ' + missing.join(', ') + '.');
+    if (out.music) {
+      const m = out.music;
+      if (m.part && !(m.end > m.start)) return fail('Song part: the end must be after the start.');
+      if (m.part && m.duration && m.start >= m.duration) return fail('Song part: the start is past the end of the song.');
+      out.music = {src: m.src, start: m.part ? m.start : 0, end: m.part ? m.end : 0};
+    }
+    error.textContent = '';
+    return out;
+  }
+  function fail(text) { error.textContent = text; error.scrollIntoView({block: 'center'}); return null; }
+
+  function exportGift(name) {
+    const gift = build();
+    if (!gift) return;
+    const json = JSON.stringify(gift).replace(/</g, '\\u003c');
+    const html = SOURCE.replace(/(<script id="gift-data" type="application\/json">)null(<\/script>)/, (_, a, b) => a + json + b);
+    const file = name || 'gift-for-' + gift.to + '.html';
+    const url = download(file, html, 'text/html');
+    const share = new File([html], file, {type: 'text/html'});
+    result.replaceChildren(
+      h('h2', {}, 'Your gift file is ready'),
+      h('p', {}, 'Single-file mode: is file ko GitHub Pages ya Netlify par upload karke link bana sakte hain.'),
+      h('a', {className: 'btn', href: url, download: file}, 'Download ' + file),
+      navigator.canShare?.({files: [share]}) && h('button', {type: 'button', className: 'ghost', onclick: () => navigator.share({files: [share]}).catch(() => {})}, 'Share the file'),
+      h('p', {className: 'note'}, 'Nothing downloading? Open this page in Chrome from a web link.'));
+    result.hidden = false;
+    result.scrollIntoView({block: 'center'});
+  }
+  const result = h('section', {className: 'card center wide', hidden: true, role: 'status'});
+
+  let busy = false, last = null;
+  async function publish(btn) {
+    if (busy) return;
+    const gift = build();
+    if (!gift) return;
+    if (!SUPABASE_URL || !SUPABASE_KEY) return fail('Publishing is not set up yet. Add your Supabase URL and key in index.html.');
+    const print = JSON.stringify(gift);
+    const show = url => {
+      link.value = url;
+      result.replaceChildren(h('h2', {}, 'Your gift link is ready'), h('a', {href: url, target: '_blank', rel: 'noopener', style: 'color:#ffe8b0'}, url),
+        h('p', {className: 'note'}, 'Anyone with this link can open the gift. Share it below.'));
+      result.hidden = false; result.scrollIntoView({block: 'center'});
+    };
+    if (last?.print === print) return show(last.url);
+    busy = true; btn.disabled = true;
+    try {
+      const id = crypto.randomUUID();
+      const out = {...gift};
+      if (gift.music) {
+        btn.textContent = 'Uploading song…';
+        const {type, ext} = g.music;
+        const blob = await (await fetch(gift.music.src)).blob();
+        await upload(id + '/song.' + ext, blob, type);
+        out.music = {...gift.music, src: publicUrl(id + '/song.' + ext)};
+      }
+      btn.textContent = 'Saving gift…';
+      await upload(id + '/gift.json', new Blob([JSON.stringify(out)], {type: 'application/json'}), 'application/json');
+      const url = location.origin + location.pathname + '?gift=' + id;
+      last = {print, url};
+      show(url);
+    } catch (e) {
+      fail('Not published: ' + (e instanceof TypeError ? 'no connection to the server. Check your internet and try again.' : e.message));
+    } finally { busy = false; btn.disabled = false; btn.textContent = 'Create gift link'; }
+  }
+
+  const link = h('input', {type: 'url', placeholder: 'https://...'});
+  const share = base => () => {
+    const url = link.value.trim();
+    let ok = false; try { ok = new URL(url).protocol === 'https:'; } catch {}
+    if (!ok) return fail('Create your gift link first, or paste a full https link.');
+    const text = 'A New Year surprise for you 🎁';
+    if (!base) return navigator.share ? navigator.share({text, url}).catch(e => { if (e.name !== 'AbortError') fail('Sharing failed. Copy the link from the box.'); }) : navigator.clipboard.writeText(url).then(() => error.textContent = 'Link copied.', () => fail('Copy the link from the box.'));
+    window.open(base.replace('{u}', encodeURIComponent(url)).replace('{t}', encodeURIComponent(text)), '_blank', 'noopener');
+  };
+  const sbtn = (label, base) => h('button', {type: 'button', className: 'ghost', onclick: share(base)}, label);
+  const card = (name, ...kids) => h('section', {className: 'card'}, h('h2', {}, name), ...kids);
+
+  const form = h('div', {className: 'form'},
+    location.protocol.startsWith('http') ? null : h('p', {className: 'note wide', role: 'note'}, 'Opened as a file: downloads and sharing may not work here. Open it from a web link.'),
+    h('div', {className: 'center'},
+      h('p', {className: 'script'}, 'make someone’s midnight'),
+      h('h1', {}, 'YearGifts Generator'),
+      h('p', {className: 'note'}, 'Occasion: New Year (Birthday template baad mein add hoga)')),
+    card('Names', field('Their name', 'to', 40), field('Your name', 'from', 40), field('The first line', 'line', 140), field('Year', 'year', 4)),
+    card('Wishes in balloons', wishes),
+    card('Your year in photos', h('label', {}, 'Add up to 6 photos', h('input', {type: 'file', accept: 'image/*', multiple: true, onchange: e => addPhotos(e.target)})), photos),
+    card('The first letter of the year', field('Your letter', 'letter', 3000, true), field('Big first letter (blank = first letter you wrote)', 'initial', 2), field('Signature', 'sign', 60)),
+    card('Music', h('label', {}, 'Your song (MP3, up to 12 MB)', h('input', {type: 'file', accept: 'audio/*', onchange: e => addSong(e.target)})), h('p', {className: 'note'}, 'Only use music you are allowed to share.'), music),
+    error,
+    h('div', {className: 'center'},
+      h('button', {type: 'button', className: 'ghost', onclick: () => { const gift = build(); if (gift) { form.remove(); playGift(gift, () => { app.replaceChildren(form); }); } }}, '▶ Preview'),
+      h('button', {type: 'button', onclick: e => publish(e.currentTarget)}, 'Create gift link'),
+      h('button', {type: 'button', className: 'ghost', onclick: () => exportGift()}, 'Create gift (as a file)')),
+    result,
+    card('Share your link', h('p', {className: 'note'}, 'Your link appears here after you tap Create gift link.'), h('label', {}, 'Your gift link', link),
+      h('div', {className: 'row'}, sbtn('WhatsApp', 'https://wa.me/?text={t}%20{u}'), sbtn('Telegram', 'https://t.me/share/url?url={u}&text={t}'),
+        sbtn('Facebook', 'https://www.facebook.com/sharer/sharer.php?u={u}'), sbtn('X', 'https://twitter.com/intent/tweet?url={u}&text={t}'),
+        sbtn('Email', 'mailto:?subject={t}&body={u}'), sbtn('More / copy', ''))));
+  drawWishes();
+  app.replaceChildren(form);
+  idb('readonly', st => st.get('draft')).catch(() => null).then(d => {
+    if (d && !g.photos.length && !g.music) { g.photos = d.photos || []; g.music = d.music || null; }
+    ready = true; drawPhotos(); drawMusic();
+  });
+}
+
+const publicUrl = path => SUPABASE_URL + '/storage/v1/object/public/' + BUCKET + '/' + path;
+async function upload(path, blob, type) {
+  const headers = {apikey: SUPABASE_KEY, 'Content-Type': type};
+  if (SUPABASE_KEY.startsWith('eyJ')) headers.Authorization = 'Bearer ' + SUPABASE_KEY;
+  const res = await fetch(SUPABASE_URL + '/storage/v1/object/' + BUCKET + '/' + path, {method: 'POST', headers, body: blob});
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || 'server error ' + res.status);
+}
+function idb(mode, run) {
+  return new Promise((ok, no) => {
+    const open = indexedDB.open('yeargifts', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('d');
+    open.onerror = () => no(open.error);
+    open.onsuccess = () => { const tx = open.result.transaction('d', mode); const req = run(tx.objectStore('d')); tx.oncomplete = () => { ok(req.result); open.result.close(); }; tx.onerror = () => no(tx.error); };
+  });
+}
+async function openGift(id) {
+  const screen = (msg, retry) => app.replaceChildren(h('div', {className: 'center'}, h('h1', {}, msg),
+    retry && h('button', {type: 'button', onclick: () => openGift(id)}, 'Try again'),
+    h('a', {className: 'btn', href: location.pathname}, 'Make your own gift')));
+  if (!/^[0-9a-f-]{36}$/.test(id) || !SUPABASE_URL) return screen('This gift link is not valid');
+  app.replaceChildren(h('div', {className: 'center', role: 'status'}, h('h1', {}, 'Opening your gift…')));
+  let gift;
+  try {
+    const res = await fetch(publicUrl(id + '/gift.json'));
+    if (res.status === 400 || res.status === 404) return screen('This gift was not found or has been removed');
+    if (!res.ok) throw new Error();
+    gift = await res.json();
+    if (!gift?.to || !Array.isArray(gift.wishes) || !Array.isArray(gift.photos)) return screen('This gift is damaged');
+  } catch { return screen('Could not load your gift', true); }
+  playGift(gift);
+}
+
+const giftId = new URLSearchParams(location.search).get('gift');
+if (saved) playGift(saved); else if (giftId !== null) openGift(giftId); else creator();
+</script>
+</body>
+</html>
