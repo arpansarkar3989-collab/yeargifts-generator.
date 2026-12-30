@@ -41,9 +41,78 @@ audio{width:100%}
 .polaroid img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#171b3b}
 .polaroid figcaption{font:600 1.5rem/1.2 Caveat,cursive;padding:6px}
 .balloons{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
-.balloons button{display:block;background:none;border:0;color:#ffe8b0;padding:4px;border-radius:16px;min-height:180px}
-.balloon{display:block;margin:0 auto 26px;width:78px;height:98px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff5d5,#f4c96b 40%,#c99532);position:relative;animation:bob 2.6s ease-in-out infinite alternate}
-.balloon:after{content:'';position:absolute;left:50%;top:97px;height:34px;border-left:1px solid #b9b6d7}
+.balloons button{
+  display:block;
+  background:none;
+  border:0;
+  color:#ffe8b0;
+  padding:4px;
+  border-radius:16px;
+  min-height:180px;
+  will-change:transform,opacity;
+  /* पेज खुलते ही नीचे से उड़कर आने वाला एनिमेशन */
+  animation:balloonFlyIn 1.4s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(var(--i, 0) * .18s);
+}
+.balloon{
+  display:block;
+  margin:0 auto 26px;
+  width:78px;
+  height:98px;
+  border-radius:50% 50% 48% 48%;
+  background:radial-gradient(circle at 32% 28%,#fff5d5,#f4c96b 40%,#c99532);
+  box-shadow:inset -6px -10px 18px #7a520c55, 0 10px 26px #f4c96b22;
+  position:relative;
+  /* नीचे धागे की तरफ से हिलेगा तो असली बलून जैसा लगेगा */
+  transform-origin:50% 132px;
+  will-change:transform;
+  animation:balloonFloat var(--dur, 3.6s) ease-in-out infinite;
+  animation-delay:var(--float-delay, 0s);
+}
+/* बलून के नीचे छोटी सी गांठ (knot) */
+.balloon:before{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:95px;
+  transform:translateX(-50%);
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+  border-bottom:7px solid #c99532;
+}
+/* धागा */
+.balloon:after{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:101px;
+  height:34px;
+  border-left:1px solid #b9b6d7;
+}
+
+@keyframes balloonFlyIn{
+  0%{
+    opacity:0;
+    transform:translateY(85vh) translateX(var(--sway-from, -24px)) rotate(var(--tilt, -10deg)) scale(.9);
+  }
+  70%{
+    opacity:1;
+    transform:translateY(-14px) translateX(4px) rotate(2deg) scale(1.02);
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0) translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes balloonFloat{
+  0%{transform:translate(0,0) rotate(0deg)}
+  25%{transform:translate(6px,-8px) rotate(3.5deg)}
+  50%{transform:translate(-5px,-14px) rotate(-2.5deg)}
+  75%{transform:translate(4px,-6px) rotate(2deg)}
+  100%{transform:translate(0,0) rotate(0deg)}
+}
+  
 .wish{display:grid;place-items:center;min-height:160px;border:1px solid #f4c96b;border-radius:16px;padding:12px;background:#ffffff14;animation:pop .5s ease-out}
 .envelope{width:260px;height:170px;border-radius:12px;background:linear-gradient(160deg,#fff9ef 49%,#e9d9b8 50%,#fff3da);position:relative;cursor:pointer;border:0;padding:0}
 .envelope b{position:absolute;left:calc(50% - 32px);top:54px;width:64px;height:64px;border-radius:50%;background:#8d3153;color:#ffe8b0;font:700 1.8rem/64px Fraunces,Georgia,serif;box-shadow:0 4px 10px #0005}
