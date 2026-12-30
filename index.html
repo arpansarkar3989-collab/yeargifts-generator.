@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="description" content="A personalised New Year gift with wishes, photos, music and a letter.">
 <meta property="og:title" content="A New Year surprise for you">
@@ -12,7 +12,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:#fff9ef;background:linear-gradient(170deg,#101329,#171b3b 55%,#542b58) fixed #101329;font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-wrap:anywhere}
-main{overflow-x:clip;max-width:30rem;margin:0 auto;padding:16px 16px 110px}
+main{overflow-x:clip;max-width:30rem;margin:0 auto;padding:16px 16px calc(130px + env(safe-area-inset-bottom,0px))}
 h1,h2{font-family:Fraunces,Georgia,serif;color:#ffe8b0;line-height:1.15;margin:.4em 0}
 h1:focus{outline:none}
 .script{font-family:Caveat,cursive;color:#e8a6b5;font-size:1.5rem;margin:0}
@@ -42,9 +42,9 @@ audio{width:100%}
 .polaroid figcaption{font:600 1.5rem/1.2 Caveat,cursive;padding:6px}
 .balloons{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .balloons button{display:block;background:none;border:0;color:#ffe8b0;padding:4px;border-radius:16px;min-height:180px;will-change:transform,opacity;animation:balloonFlyIn 1.4s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * .18s)}
-.balloon{display:block;margin:0 auto 26px;width:78px;height:98px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff5d5,#f4c96b 40%,#c99532);box-shadow:inset -6px -10px 18px #7a520c55,0 10px 26px #f4c96b22;position:relative;transform-origin:50% 132px;will-change:transform;animation:balloonFloat var(--dur,3.6s) ease-in-out infinite;animation-delay:var(--float-delay,0s)}
-.balloon:before{content:'';position:absolute;left:50%;top:95px;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid #c99532}
-.balloon:after{content:'';position:absolute;left:50%;top:101px;height:34px;border-left:1px solid #b9b6d7}
+.balloon{display:block;margin:0 auto 26px;width:78px;height:98px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff5d5,#f4c96b 40%,#c99532);box-shadow:inset -6px -10px 18px #7a520c55,0 10px 26px #f4c96b22;position:relative;transform-origin:50% 135%;will-change:transform;animation:balloonFloat var(--dur,3.6s) ease-in-out infinite;animation-delay:var(--float-delay,0s)}
+.balloon:before{content:'';position:absolute;left:50%;top:calc(100% - 3px);transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid #c99532}
+.balloon:after{content:'';position:absolute;left:50%;top:calc(100% + 3px);height:34px;border-left:1px solid #b9b6d7}
 @keyframes balloonFlyIn{0%{opacity:0;transform:translateY(85vh) translateX(var(--sway-from,-24px)) rotate(var(--tilt,-10deg)) scale(.9)}70%{opacity:1;transform:translateY(-14px) translateX(4px) rotate(2deg) scale(1.02)}100%{opacity:1;transform:translateY(0) translateX(0) rotate(0deg) scale(1)}}
 @keyframes balloonFloat{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(6px,-8px) rotate(3.5deg)}50%{transform:translate(-5px,-14px) rotate(-2.5deg)}75%{transform:translate(4px,-6px) rotate(2deg)}100%{transform:translate(0,0) rotate(0deg)}}
 .wish{display:grid;place-items:center;min-height:160px;border:1px solid #f4c96b;border-radius:16px;padding:12px;background:#ffffff14;animation:pop .5s ease-out}
@@ -53,7 +53,7 @@ audio{width:100%}
 .letter{background:#fff9ef;color:#24233a;border-radius:14px;padding:22px;text-align:left;width:100%;font-family:Fraunces,Georgia,serif;font-size:1.1rem;white-space:pre-wrap;animation:unfold .8s ease-out;transform-origin:top}
 .letter .cap{float:left;font-size:5rem;line-height:.9;font-weight:700;color:#542b58;padding:4px 8px 0 0}
 .sign{display:block;text-align:right;font:600 2rem Caveat,cursive;color:#8d3153;clear:both}
-.bar{position:fixed;bottom:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;z-index:10;max-width:44rem;margin:0 auto;pointer-events:none}
+.bar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;z-index:10;max-width:44rem;margin:0 auto;pointer-events:none}
 .bar .group{display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
 .bar button{background:#171b3bee;color:#ffe8b0;padding:8px 14px;min-height:44px;font-size:.92rem;backdrop-filter:blur(6px)}
 .stars{display:flex;gap:6px;justify-content:center;margin:6px 0}
@@ -97,7 +97,6 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 [data-scene="5"] .script{font-size:1.9rem}
 [data-scene="5"] h1{font-weight:500;font-size:clamp(2.2rem,11vw,3.4rem);max-width:11em}
 [data-scene="5"] .envelope{width:min(92vw,360px);height:auto;aspect-ratio:10/7;margin:44px 0 30px;border-radius:6px;transform:rotate(-4deg);background:linear-gradient(to top right,transparent calc(50% - 1px),#d9c3a5 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#d9c3a5 50%,transparent calc(50% + 1px)),#f8ead9;box-shadow:0 18px 40px #0008,0 0 60px #f4c96b44}
-[data-scene="5"] .envelope:before{content:'';position:absolute;inset:0;border-radius:6px;background:linear-gradient(#fdf1e1,#f5e3cb);clip-path:polygon(0 0,100% 0,50% 66%);filter:drop-shadow(0 3px 2px #8a684055)}
 [data-scene="5"] .envelope b{top:calc(64% - 36px);left:calc(50% - 36px);width:72px;height:72px;line-height:64px;border:4px solid #a94743;background:#8f302f;color:#f3d3b0;box-shadow:0 4px 10px #0006,inset 0 0 0 2px #6f2024;animation:glow 2s ease-in-out infinite alternate}
 [data-scene="3"] .polaroid img{max-height:none}
 [data-scene="3"] .scene{gap:6px}
@@ -112,7 +111,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .flower{position:absolute;transform-origin:50% 100%;animation:emerge var(--grow) cubic-bezier(.22,1,.36,1) var(--delay) both,flowersway var(--sway) ease-in-out calc(var(--delay) + var(--grow)) infinite}
 .flower .react{width:100%;height:100%;transform-origin:50% 92%;transition:transform 1s cubic-bezier(.18,.72,.24,1)}
 .flower svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 12px #ff2d5f55)}
-.flower .stem{stroke-dasharray:400;animation:stem var(--grow) ease-out var(--delay) both}
+.flower .stem{stroke-dasharray:900;animation:stem var(--grow) ease-out var(--delay) both}
 .flower .leaf{transform-box:fill-box;transform-origin:100% 100%;animation:leaf 1.15s cubic-bezier(.2,.8,.25,1) calc(var(--delay) + .9s) both}
 .flower .leaf.right{transform-origin:0 100%}
 .flower .head{transform-box:fill-box;transform-origin:center;animation:bloom 1.7s cubic-bezier(.16,1,.3,1) calc(var(--delay) + 1.1s) both}
@@ -128,10 +127,30 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @keyframes riseIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
 @keyframes emerge{from{opacity:0;transform:translateY(40px) scaleY(.75)}}
 @keyframes flowersway{0%,100%{transform:rotate(0)}25%{transform:rotate(1.4deg)}75%{transform:rotate(-1.4deg)}}
-@keyframes stem{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+@keyframes stem{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
 @keyframes leaf{from{opacity:0;transform:scale(.1)}}
 @keyframes bloom{from{opacity:0;transform:scale(.06) rotate(-14deg)}68%{opacity:1;transform:scale(1.045) rotate(2deg)}}
 @keyframes petals{from{transform:scale(.35) rotate(-28deg)}}
+/* ---------- balloons by wish count ---------- */
+.balloons{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:12px 8px;--bw:clamp(58px,min(17vw,11vh),84px)}
+.balloons>*{flex:0 0 31%;min-width:0}.balloons button{min-height:0}.balloons>:nth-child(even){margin-top:24px}
+.balloons .balloon{width:var(--bw);height:calc(var(--bw)*1.26);margin-bottom:42px}
+.balloons[data-n="1"]{--bw:clamp(100px,min(48vw,26vh),200px);min-height:46vh}.balloons[data-n="1"]>*{flex-basis:min(100%,340px)}
+.balloons[data-n="2"]{--bw:clamp(90px,min(31vw,19vh),144px);min-height:38vh}.balloons[data-n="2"]>*{flex-basis:46%;margin-top:0}
+.balloons[data-n="3"],.balloons[data-n="4"]{--bw:clamp(74px,min(26vw,15vh),116px)}.balloons[data-n="3"]>*,.balloons[data-n="4"]>*{flex-basis:46%}
+@media (min-width:800px){.balloons[data-n="7"]>*,.balloons[data-n="8"]>*{flex-basis:23%}}
+/* ---------- envelope opening ---------- */
+[data-scene="5"] .envelope{margin-top:96px;width:min(92vw,360px,70vh);background:#d8bd98;transition:transform .5s,opacity .5s}
+.envelope i{position:absolute;inset:0;border-radius:6px;pointer-events:none}
+.envelope .paper{inset:8% 6%;z-index:1;background:repeating-linear-gradient(#fff9ef 0 17px,#e4d6bd 18px);transition:transform .9s cubic-bezier(.45,0,.2,1) .95s}
+.envelope .pocket{z-index:2;background:linear-gradient(to top right,#f8ead9 49.6%,#d9c3a5 50%,#f3e0c6 50.4%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.envelope .flap{z-index:3;background:linear-gradient(#fdf1e1,#ecd5b4);clip-path:polygon(0 0,100% 0,50% 66%);transform-origin:top;transition:transform .7s ease .3s,z-index 0s .65s}
+[data-scene="5"] .envelope b{z-index:4;transition:transform .35s,opacity .35s}
+[data-scene="5"] .envelope.opening b{animation:none;transform:translateY(-10px) rotate(14deg) scale(1.08);opacity:0}
+.opening .flap{transform:perspective(700px) rotateX(180deg);z-index:0}
+.opening .paper{transform:translateY(-58%)}
+[data-scene="5"] .envelope.out{opacity:0;transform:translateY(50px) scale(.85)}
+[data-scene="2"] p.flower-hint{margin:-4px 0 0;font-size:.95rem;font-weight:600;color:#ffe8b0}
 /* ---------- tappable photo ---------- */
 [data-scene="3"] .photo-tap{display:block;position:relative;width:100%;min-height:0;padding:0;border:0;border-radius:4px;overflow:hidden;background:#171b3b;color:#ffe8b0;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease}
 .photo-tap img,.photo-tap .photo-missing{display:block;pointer-events:none}
@@ -142,7 +161,8 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .sound{position:fixed;top:10px;right:10px;z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .sound-toggle{width:44px;min-height:44px;padding:0;background:#22010bd9}
 .sound-panel{display:grid;gap:8px;width:220px;padding:12px;border-radius:16px;background:#22010bf2;border:1px solid #f4c96b88}
-.sound-panel input{padding:0;accent-color:#f4c96b;min-height:32px}
+.sound-panel input{padding:0;accent-color:#f4c96b;min-height:44px}
+label:has(>input[type=radio]){display:flex;align-items:center;min-height:44px}
 .letter .cap{animation:capglow 1.6s .6s ease-in-out 2}
 @keyframes capglow{50%{text-shadow:0 0 18px #f4c96b,0 0 6px #e8a6b5}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}canvas.fx{display:none}}
@@ -381,7 +401,17 @@ const Sfx = (() => {
     chime: (c, o, t, f = 660) => { tone(c, o, t, 'triangle', f * 2, f * 2, .12, .8, .015); return tone(c, o, t, 'sine', f, f, .5, 1.6, .02); },
     slide: (c, o, t) => hiss(c, o, t, 'bandpass', 900, 3200, .4, .3, .12),
     pop: (c, o, t) => { tone(c, o, t, 'sine', 420, 90, .5, .09, .002); return hiss(c, o, t, 'highpass', 900, 500, .6, .12, .001); },
-    paper: (c, o, t) => [0, .07, .16, .22, .34, .45, .6].map(d => hiss(c, o, t + d, 'bandpass', r(1500, 4500), r(900, 2500), r(.2, .45), r(.08, .2), .02)).pop()
+    crackle: (c, o, t) => {
+      tone(c, o, t, 'sine', r(110, 160), 40, .5, .3, .003);
+      for (let i = 0; i < 14; i++) hiss(c, o, t + r(0, .45), 'highpass', r(2500, 5000), 2500, r(.12, .3), .035, .001);
+      return hiss(c, o, t + .5, 'highpass', 4000, 3000, .1, .05, .001);
+    },
+    seal: (c, o, t) => { tone(c, o, t, 'triangle', 230, 85, .3, .08, .002); return hiss(c, o, t, 'highpass', 3600, 1800, .3, .06, .001); },
+    paper: (c, o, t) => {
+      hiss(c, o, t + .35, 'bandpass', 1300, 2400, .16, .5, .18);
+      hiss(c, o, t + .95, 'bandpass', 2200, 1200, .13, .6, .22);
+      return hiss(c, o, t + 1.6, 'lowpass', 900, 220, .3, .5, .08);
+    }
   };
 
   function unlock() {
@@ -459,10 +489,10 @@ function soundPanel(player) {
 }
 
 /* ---------- midnight celebration: flowers, hearts, fireworks ---------- */
-// Flower positions as fractions of the garden width: centre x, centre height above the bottom, head size, bloom delay.
+// x (fraction of width), level (0 = just above the bar, 1 = just under the button), head size (x hero), bloom delay. Back to front.
 const FLOWERS = [
-  [.43,.63,.13,.5], [.69,.62,.14,.8], [.18,.58,.14,.3], [.31,.54,.15,1.0], [.56,.55,.15,1.2],
-  [.065,.47,.15,.6], [.91,.50,.16,.9], [.255,.45,.29,1.5], [.79,.41,.28,1.8]
+  [.16,1,.5,.5], [.84,1,.5,.6], [.02,.8,.62,.3], [.98,.82,.62,.4], [.34,.82,.55,.9], [.66,.86,.55,1], [.5,.62,.62,1.1],
+  [.09,.5,.8,.7], [.91,.54,.8,.8], [.41,.34,.7,1.2], [.61,.4,.72,1.3], [.01,.08,.78,1.4], [.99,.1,.78,1.6], [.23,.22,1,1.5], [.77,.18,1,1.8]
 ];
 function flowerSVG(id) {
   const ring = (count, turn, d, fill, stroke, vein) => Array.from({length: count}, (_, i) =>
@@ -475,7 +505,7 @@ function flowerSVG(id) {
   return `<svg viewBox="0 0 240 440" aria-hidden="true"><defs>
 ${grad('o', ['#ffd3df', '#f7799b', '#de3f6c', '#94193f'])}${grad('m', ['#ffdde6', '#ff9db5', '#e54a76', '#96204a'])}${grad('n', ['#ffe8ee', '#fb91ac', '#cc2c5c'])}${grad('c', ['#fff1c9', '#f7c36c', '#c4762f', '#6d321d'])}
 <linearGradient id="l${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f9a55"/><stop offset="1" stop-color="#153b25"/></linearGradient></defs>
-<path class="stem" d="M120 440 C116 350 128 240 120 126" stroke="#3f6b39" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path class="stem" d="M120 900 C124 700 118 560 120 440 C116 350 128 240 120 126" stroke="#3f6b39" stroke-width="5" fill="none" stroke-linecap="round"/>
 <g class="leaf"><path d="M119 340 C85 330 52 308 36 276 C72 278 108 300 121 332Z" fill="url(#l${id})"/><path d="M117 334 Q85 310 46 282" fill="none" stroke="#b3d18a" stroke-opacity=".55" stroke-width="1.4"/></g>
 <g class="leaf right"><path d="M121 310 C150 292 184 284 212 258 C204 296 172 322 122 320Z" fill="url(#l${id})"/><path d="M124 314 Q165 294 202 266" fill="none" stroke="#b3d18a" stroke-opacity=".55" stroke-width="1.4"/></g>
 <g class="head"><g class="petals">
@@ -485,7 +515,7 @@ ${ring(7, 11, 'M120 126 C109 111 109 94 113 82 C116 72 120 65 120 65 C131 79 134
 </g><circle cx="120" cy="122" r="25" fill="url(#c${id})" stroke="#7a3b29"/>${seeds}</g></svg>`;
 }
 
-function startCelebration() {
+function startCelebration(withSalvo) {
   const fwCanvas = h('canvas', {className: 'fireworks'}), heartCanvas = h('canvas', {className: 'hearts'});
   const garden = h('div', {className: 'garden'});
   const root = h('div', {className: 'celebrate', 'aria-hidden': 'true'}, fwCanvas, garden, heartCanvas);
@@ -505,6 +535,10 @@ function startCelebration() {
   const pick = list => list[Math.floor(Math.random() * list.length)];
   let W = 0, H = 0, raf = 0, last = 0, clock = 0, nextShot = 3.2, shots = 0;
   let floating = [], taps = [], rockets = [], sparks = [];
+  // [time (s), x, y, sound]. Runs on the frame clock, so it stops with the scene and never piles up.
+  let salvo = withSalvo && !still ? [[0,.5,.14,'boom'], [0,.16,.24,'crackle'], [.12,.84,.2,'crackle'], [.45,.25,.1,'boom'], [.62,.76,.11,'boom'], [.95,.5,.28,'crackle'], [1.3,.12,.4,'boom'], [1.45,.88,.38,'boom'], [1.9,.5,.1,'boom']] : [];
+  const dropSalvo = () => { if (document.hidden) salvo = []; };
+  document.addEventListener('visibilitychange', dropSalvo);
   const mote = anywhere => ({x: rand(0, W), y: anywhere ? rand(0, H) : H + 20, heart: Math.random() < .3,
     size: rand(1, 3), vy: rand(.2, .7), phase: rand(0, 6), color: pick(HEARTS), alpha: rand(.35, .85)});
 
@@ -512,12 +546,18 @@ function startCelebration() {
     W = innerWidth; H = innerHeight;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     for (const [c, x] of [[fwCanvas, fw], [heartCanvas, hc]]) { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    // Garden size follows the screen so flowers never climb into the greeting.
-    const size = Math.min(W, H * (H < 520 ? .34 : .5), 560), spread = Math.min(W, size * 1.7);
-    FLOWERS.forEach(([x, y, d], i) => {
-      const width = d * size * 240 / 210, unit = width / 240;
+    // Keep every bloom between the control bar and the greeting button (measured, not guessed).
+    const btn = app.querySelector('.scene > .flower-hint'), bar = document.querySelector('.bar');
+    const floor = bar ? H - bar.getBoundingClientRect().top : 64;
+    const ceil = Math.max(floor + 90, H - (btn ? btn.getBoundingClientRect().bottom : H * .5) - 12);
+    const hero = Math.max(56, Math.min(W * (W < H ? .36 : .2), (ceil - floor) * .65, 240));
+    FLOWERS.forEach(([x, level, k, ], i) => {
+      const d = hero * k, width = d * 240 / 210, unit = width / 240, cx = x * W;
+      // Blooms well clear of the text column may climb higher on wide screens.
+      const top = Math.abs(cx - W / 2) - d / 2 > 300 ? Math.max(ceil, H * .72) : ceil;
+      const low = floor + d * .3, y = low + level * Math.max(0, top - d / 2 - low);
       Object.assign(flowers[i].style, {width: width + 'px', height: 440 * unit + 'px',
-        left: (W - spread) / 2 + x * spread - width / 2 + 'px', bottom: y * size - 318 * unit + 'px'});
+        left: cx - width / 2 + 'px', bottom: y - 318 * unit + 'px'});
     });
     if (!floating.length) floating = Array.from({length: 40}, () => mote(true));
   }
@@ -538,8 +578,8 @@ function startCelebration() {
     rockets.push({x0: tx + rand(-60, 60), y0: H * .78, x: 0, y: H * .78, tx, ty, t: 0, color: pick(COLORS)});
   }
 
-  function explode(r) {
-    Sfx.play('boom');
+  function explode(r, sound = 'boom') {
+    Sfx.play(sound);
     const n = W < 600 ? 150 : 200, reach = Math.min(W, H) * rand(.0065, .0095);
     for (let i = 0; i < n && sparks.length < 1100; i++) {
       const a = i / n * Math.PI * 2 + rand(-.05, .05), v = reach * (i % 3 ? rand(.75, 1) : rand(.25, .7));
@@ -563,6 +603,11 @@ function startCelebration() {
     taps = taps.filter(p => (p.life -= .022 * dt) > 0);
     for (const p of taps) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += .04 * dt; if (p.dot) { hc.globalAlpha = p.life; hc.fillStyle = p.color; hc.beginPath(); hc.arc(p.x, p.y, 2.2, 0, 7); hc.fill(); } else heart(p.x, p.y, 5, p.color, p.life); }
 
+    while (salvo.length && clock >= salvo[0][0]) {
+      const [t, x, y, sound] = salvo.shift();
+      explode({tx: x * W, ty: y * H, color: pick(COLORS)}, sound);
+      if (t === 0 && x === .5) { launch(); launch(); launch(); }
+    }
     // 10 seconds of fireworks, then 5 seconds of quiet garden, repeating.
     if (clock >= nextShot) {
       if ((clock - 3.2) % 15 < 10) launch();
@@ -600,7 +645,7 @@ function startCelebration() {
     for (let i = flowers.length - 1; i >= 0; i--) {
       const f = flowers[i];
       if (!inside(f.querySelector('.petals'), 4) && !inside(f.querySelector('.stem'), 8) && ![...f.querySelectorAll('.leaf')].some(l => inside(l))) continue;
-      Sfx.play('chime', [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1568][i]);
+      Sfx.play('chime', [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1568][i % 9]);
       f.firstChild.animate([{transform: 'rotate(0)'}, {transform: 'rotate(4deg)'}, {transform: 'rotate(-2deg)'}, {transform: 'rotate(0)'}], 1000);
       if (!still) for (let k = 0; k < 14; k++) taps.push({x: e.clientX, y: e.clientY, vx: rand(-1.8, 1.8), vy: rand(-3.6, -1), life: 1, dot: k > 5, color: k > 9 ? '#ffd36a' : pick(HEARTS)});
       break;
@@ -611,10 +656,12 @@ function startCelebration() {
   addEventListener('resize', onResize);
   document.addEventListener('pointerdown', onTap);
   layout();
+  document.fonts?.ready.then(() => { if (root.isConnected) layout(); });
   if (still) drawStill(); else raf = requestAnimationFrame(frame);
 
   return () => {
     cancelAnimationFrame(raf);
+    document.removeEventListener('visibilitychange', dropSalvo);
     removeEventListener('resize', onResize);
     document.removeEventListener('pointerdown', onTap);
     root.remove();
@@ -685,30 +732,41 @@ function playGift(g, exit) {
       player && h('button', {type: 'button', className: 'ghost', onclick: () => go(1)}, 'Open silently')
     ],
     () => {
-      let n = 10;
+      let n = 10, fast = false;
       const num = h('div', {className: 'num', role: 'timer'}, h('span', {}, '10'));
       const statusNote = h('p', {className: 'note'});
       countdownActive = !still;
       const step = () => {
-        if (--n <= 0) { countdownActive = false; return go(2); }
+        n -= fast || still ? 2 : 1;
+        if (n <= 0) { countdownActive = false; return go(2); }
         num.replaceChildren(h('span', {}, String(n)));
         Sfx.play('tick');
-        timer = setTimeout(step, 1000);
+        if (!still) timer = setTimeout(step, 1000);
       };
+      // Fast mode takes 2 numbers per tick. With Reduce Motion, each tap takes one step instead.
+      const speed = h('button', {type: 'button', className: 'ghost', onclick: () => {
+        if (still) return step();
+        fast = !fast;
+        speed.className = fast ? '' : 'ghost';
+        speed.setAttribute('aria-pressed', String(fast));
+        speed.textContent = '⚡ Fast mode: ' + (fast ? 'On' : 'Off');
+      }}, still ? '⚡ Count down 2' : '⚡ Fast mode: Off');
+      if (!still) speed.setAttribute('aria-pressed', 'false');
       if (!still) {
         Sfx.play('tick');
         timer = setTimeout(step, 1000);
       } else {
         statusNote.textContent = 'Reduce Motion on hai, isliye auto-countdown ruka hai. Neeche se aage badhein.';
       }
-      return [...title('hold on tight', g.year + ' is on its way'), num, statusNote, next('Skip countdown')];
+      return [...title('hold on tight', g.year + ' is on its way'), num, statusNote, speed];
     },
     () => {
       return [
         h('p', {className: 'script'}, 'midnight!'),
         h('h1', {className: 'big', tabIndex: -1}, h('span', {}, 'Happy New Year '), h('span', {}, g.year + ', ' + g.to + '!')),
         h('p', {}, g.line),
-        next(g.photos.length ? 'See our year' : 'See your wishes')
+        next(g.photos.length ? 'See our year' : 'See your wishes'),
+        h('p', {className: 'flower-hint'}, 'Touch the flowers.')
       ];
     },
     () => {
@@ -789,10 +847,10 @@ function playGift(g, exit) {
     () => {
       opened = 0;
       const done = h('div', {hidden: true}, next('Read your letter'));
-      const grid = h('div', {className: 'balloons'}, g.wishes.map((w, i) => {
+      const grid = h('div', {className: 'balloons', 'data-n': g.wishes.length}, g.wishes.map((w, i) => {
         const b = h('button', {type: 'button', onclick: () => {
           const r = b.getBoundingClientRect();
-          burst((r.left + r.width / 2) / innerWidth, (r.top + 50) / innerHeight, 45);
+          burst((r.left + r.width / 2) / innerWidth, (r.top + r.height * .35) / innerHeight, 45);
           Sfx.play('pop');
           b.replaceWith(h('div', {className: 'wish', role: 'status'}, w));
           if (++opened === g.wishes.length) done.hidden = false;
@@ -810,8 +868,14 @@ function playGift(g, exit) {
     () => {
       const holder = h('div', {className: 'center'});
       const open = () => {
-        if (!holder.querySelector('.envelope')) return;
-        Sfx.play('paper');
+        const env = holder.querySelector('.envelope');
+        if (!env || env.classList.contains('opening')) return;
+        env.classList.add('opening');
+        Sfx.play('seal'); Sfx.play('paper');
+        if (still) return reveal();
+        timer = setTimeout(() => { env.classList.add('out'); timer = setTimeout(reveal, 450); }, 1900);
+      };
+      const reveal = () => {
         const cap = g.initial || firstChar(g.letter);
         const text = g.letter.trim();
         const rest = g.initial ? text : text.slice(cap.length);
@@ -825,7 +889,7 @@ function playGift(g, exit) {
         );
       };
       holder.append(
-        h('button', {type: 'button', className: 'envelope', 'aria-label': 'Open the letter', onclick: open}, h('b', {}, firstChar(g.to) || '✦')),
+        h('button', {type: 'button', className: 'envelope', 'aria-label': 'Open the letter', onclick: open}, h('i', {className: 'paper'}), h('i', {className: 'pocket'}), h('i', {className: 'flap'}), h('b', {}, firstChar(g.to) || '✦')),
         h('p', {}, 'Tap the seal')
       );
       return [...title('sealed for you', 'The first letter of ' + g.year), holder];
@@ -884,7 +948,7 @@ function playGift(g, exit) {
           h('label', {htmlFor: 'reply'}, 'Your reply to ' + g.from),
           box,
           h('div', {className: 'row'},
-            h('button', {type: 'button', onclick: () => { const m = message(); if (m) window.open('https://wa.me/?text=' + encodeURIComponent(m), '_blank', 'noopener'); }}, 'Send on WhatsApp'),
+            h('a', {className: 'btn', href: 'https://wa.me/', target: '_blank', rel: 'noopener', onclick: e => { const m = message(); if (m) e.currentTarget.href = 'https://wa.me/?text=' + encodeURIComponent(m); else e.preventDefault(); }}, 'Send on WhatsApp'),
             h('button', {type: 'button', className: 'ghost', onclick: makeCard}, 'Create PNG Card')
           ),
           status,
@@ -905,8 +969,8 @@ function playGift(g, exit) {
     back.hidden = at === 0;
     stage.dataset.scene = at;
     stopCelebration?.();
-    stopCelebration = at === 2 ? startCelebration() : null;
     stage.replaceChildren(h('div', {className: 'center scene', style: 'width:100%'}, scenes[at]()));
+    stopCelebration = at === 2 ? startCelebration(from === 1) : null;
     scrollTo(0, 0);
     stage.querySelector('h1')?.focus({preventScroll: true});
   }
@@ -943,7 +1007,7 @@ function creator() {
       return h('div', {}, h('label', {}, 'Wish ' + (i + 1), input),
         g.wishes.length > 1 && h('button', {type: 'button', className: 'ghost', onclick: () => { g.wishes.splice(i, 1); keep(); drawWishes(); }}, 'Remove wish ' + (i + 1)));
     }),
-    h('div', {className: 'row'}, h('button', {type: 'button', className: 'ghost', disabled: g.wishes.length >= 8, onclick: () => { g.wishes.push(''); drawWishes(); }}, 'Add wish')));
+    h('div', {className: 'row'}, h('button', {type: 'button', className: 'ghost', disabled: g.wishes.length >= 8, onclick: () => { g.wishes.push(''); keep(); drawWishes(); }}, 'Add wish')));
 
   const photos = h('div');
   const drawPhotos = () => (saveMedia(), photos.replaceChildren(...g.photos.map((p, i) => {
